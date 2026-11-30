@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BREVO_CAMPAIGNS } from '@/lib/brevo/campaigns';
 import { resolveBrevoError, BREVO_SUCCESS, INTERNAL_ERROR_MAP } from '@/lib/brevo/errors';
+import { UTM_KEYS } from '@/lib/utm';
 
 function normalizeWhatsapp(raw: string): string {
   return raw.replace(/\D/g, '');
@@ -17,12 +18,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Requisição inválida.' }, { status: 400 });
   }
 
-  const { nome, email, whatsapp, source } = body as {
+  const { nome, email, whatsapp, source, utm } = body as {
     nome?: string;
     email?: string;
     whatsapp?: string;
     source?: string;
+    utm?: Record<string, unknown>;
   };
+
+  const utmAttributes: Record<string, string> = {};
+  for (const key of UTM_KEYS) {
+    const value = utm?.[key];
+    if (typeof value === 'string' && value.trim()) {
+      utmAttributes[key.toUpperCase()] = value.trim().slice(0, 200);
+    }
+  }
 
   if (!nome?.trim() || !email?.trim() || !whatsapp?.trim() || !source?.trim()) {
     return NextResponse.json({ ok: false, feedback: INTERNAL_ERROR_MAP.missing_fields });
@@ -64,6 +74,7 @@ export async function POST(req: NextRequest) {
         NOME: nome.trim(),
         WHATSAPP: `+55${digits}`,
         SMS: `+55${digits}`,
+        ...utmAttributes,
       },
       listIds: [listId],
       updateEnabled: true,

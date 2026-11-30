@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import type { BrevoFeedback } from '@/lib/brevo/errors';
+import { captureUtms, getUtms } from '@/lib/utm';
 
 interface LeadCaptureFormProps {
   source: string;
@@ -47,6 +48,10 @@ export function LeadCaptureForm({
 
   const isDark = variant === 'dark';
 
+  useEffect(() => {
+    captureUtms();
+  }, []);
+
   const inputBase = [
     'w-full rounded-xl px-4 py-3 text-sm outline-none transition-all',
     'border focus:ring-2',
@@ -69,7 +74,7 @@ export function LeadCaptureForm({
       const res = await fetch('/api/brevo/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, email, whatsapp, source }),
+        body: JSON.stringify({ nome, email, whatsapp, source, utm: getUtms() }),
       });
 
       const data = await res.json();
