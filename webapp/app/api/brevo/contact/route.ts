@@ -11,6 +11,39 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+/**
+ * Espelha o lead na planilha via webhook do n8n.
+ * Nunca lança erro: uma falha aqui não pode impedir o cadastro da pessoa.
+ */
+async function sendLeadToSheet(lead: {
+  nome: string;
+  email: string;
+  whatsapp: string;
+  source: string;
+  utm: Record<string, string>;
+}): Promise<void> {
+  const url = process.env.N8N_WEBHOOK_URL;
+  const secret = process.env.N8N_WEBHOOK_SECRET;
+  if (!url || !secret) return;
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-webhook-secret': secret,
+      },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      console.error('[n8n] Webhook respondeu com status', res.status);
+    }
+  } catch (err) {
+    console.error('[n8n] Falha ao enviar lead para a planilha:', err);
+  }
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
 
@@ -27,10 +60,13 @@ export async function POST(req: NextRequest) {
   };
 
   const utmAttributes: Record<string, string> = {};
+  const utmClean: Record<string, string> = {};
   for (const key of UTM_KEYS) {
     const value = utm?.[key];
     if (typeof value === 'string' && value.trim()) {
-      utmAttributes[key.toUpperCase()] = value.trim().slice(0, 200);
+      const clean = value.trim().slice(0, 200);
+      utmAttributes[key.toUpperCase()] = clean;
+      utmClean[key] = clean;
     }
   }
 
@@ -81,11 +117,14 @@ export async function POST(req: NextRequest) {
     }),
   });
 
-  if (brevoRes.status === 204) {
-    return NextResponse.json({ ok: true, feedback: BREVO_SUCCESS });
-  }
-
-  if (brevoRes.status === 201) {
+  if (brevoRes.status === 204 || brevoRes.status === 201) {
+    await sendLeadToSheet({
+      nome: nome.trim(),
+      email: email.trim().toLowerCase(),
+      whatsapp: `+55${digits}`,
+      source,
+      utm: utmClean,
+    });
     return NextResponse.json({ ok: true, feedback: BREVO_SUCCESS });
   }
 
