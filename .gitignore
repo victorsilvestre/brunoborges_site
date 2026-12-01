@@ -1,3 +1,4 @@
 # Config local do Claude Code e ferramentas de design (nao versionar)
 .claude/settings.local.json
 .impeccable/
+.claude/launch.json
