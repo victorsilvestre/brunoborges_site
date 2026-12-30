@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BREVO_CAMPAIGNS } from '@/lib/brevo/campaigns';
 import { resolveBrevoError, BREVO_SUCCESS, INTERNAL_ERROR_MAP } from '@/lib/brevo/errors';
+import { toE164Brazil } from '@/lib/phone';
 import { UTM_KEYS } from '@/lib/utm';
-
-function normalizeWhatsapp(raw: string): string {
-  return raw.replace(/\D/g, '');
-}
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -78,8 +75,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, feedback: INTERNAL_ERROR_MAP.invalid_email });
   }
 
-  const digits = normalizeWhatsapp(whatsapp);
-  if (digits.length < 10) {
+  const phone = toE164Brazil(whatsapp);
+  if (!phone) {
     return NextResponse.json({ ok: false, feedback: INTERNAL_ERROR_MAP.invalid_whatsapp });
   }
 
@@ -108,8 +105,8 @@ export async function POST(req: NextRequest) {
       email: email.trim().toLowerCase(),
       attributes: {
         NOME: nome.trim(),
-        WHATSAPP: `+55${digits}`,
-        SMS: `+55${digits}`,
+        WHATSAPP: phone,
+        SMS: phone,
         ...utmAttributes,
       },
       listIds: [listId],
@@ -121,7 +118,7 @@ export async function POST(req: NextRequest) {
     await sendLeadToSheet({
       nome: nome.trim(),
       email: email.trim().toLowerCase(),
-      whatsapp: `+55${digits}`,
+      whatsapp: phone,
       source,
       utm: utmClean,
     });

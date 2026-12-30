@@ -18,7 +18,7 @@ export const INTERNAL_ERROR_MAP = {
   },
   invalid_whatsapp: {
     type: 'error' as BrevoErrorType,
-    message: 'O número de WhatsApp informado é inválido. Verifique e tente novamente.',
+    message: 'Confira o WhatsApp: digite o DDD e o número com o 9, como em (11) 99999-9999.',
   },
   server_error: {
     type: 'error' as BrevoErrorType,
@@ -41,7 +41,7 @@ export const BREVO_ERROR_MAP: Record<string, BrevoFeedback> = {
   },
   invalid_parameter_phone: {
     type: 'error',
-    message: 'O número de WhatsApp informado é inválido. Verifique e tente novamente.',
+    message: 'Confira o WhatsApp: digite o DDD e o número com o 9, como em (11) 99999-9999.',
   },
   missing_parameter: {
     type: 'error',

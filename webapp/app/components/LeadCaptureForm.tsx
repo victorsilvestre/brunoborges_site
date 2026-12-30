@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import type { BrevoFeedback } from '@/lib/brevo/errors';
+import { maskBrazilianPhone } from '@/lib/phone';
 import { captureUtms, getUtms } from '@/lib/utm';
 
 interface LeadCaptureFormProps {
@@ -12,14 +13,6 @@ interface LeadCaptureFormProps {
   buttonLabel?: string;
   variant?: 'dark' | 'light';
   successMessage?: string;
-}
-
-function applyWhatsappMask(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length === 0) return '';
-  if (digits.length <= 2) return `(${digits}`;
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
 const feedbackStyles: Record<BrevoFeedback['type'], string> = {
@@ -141,16 +134,26 @@ export function LeadCaptureForm({
 
       <div>
         <label htmlFor={`whatsapp-${source}`} className={labelBase}>WhatsApp</label>
-        <input
-          id={`whatsapp-${source}`}
-          type="tel"
-          placeholder="(11) 99999-9999"
-          value={whatsapp}
-          onChange={e => setWhatsapp(applyWhatsappMask(e.target.value))}
-          required
-          autoComplete="tel"
-          className={inputBase}
-        />
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className={`absolute left-4 top-1/2 -translate-y-1/2 text-sm pointer-events-none ${
+              isDark ? 'text-white/50' : 'text-[var(--dark-medium)]'
+            }`}
+          >
+            +55
+          </span>
+          <input
+            id={`whatsapp-${source}`}
+            type="tel"
+            placeholder="(11) 99999-9999"
+            value={whatsapp}
+            onChange={e => setWhatsapp(maskBrazilianPhone(e.target.value))}
+            required
+            autoComplete="tel-national"
+            className={`${inputBase} pl-13`}
+          />
+        </div>
       </div>
 
       {feedback && (
