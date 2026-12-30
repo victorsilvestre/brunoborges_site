@@ -1,4 +1,4 @@
-import { container, Eyebrow, sectionPadding, textClass, titleClass } from "../../components/ui";
+import { container, sectionPadding, textClass, titleClass } from "../../components/ui";
 
 const steps = [
   {
@@ -31,9 +31,8 @@ export function PreparationChecklist() {
   return (
     <section id="checklist" className={`${container} ${sectionPadding}`}>
       <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.85fr_1fr]">
-        <div className="flex flex-col gap-6 self-start lg:sticky lg:top-16">
-          <Eyebrow>Preparação Inicial</Eyebrow>
-          <h2 className={`${titleClass} lg:text-[2.875rem]`}>
+        <div className="sticky-column flex flex-col gap-4 [--column-half:8rem]">
+          <h2 className={titleClass}>
             Organize sua rotina para aproveitar melhor a Mentoria Trader de Sucesso.
           </h2>
           <p className={`${textClass} text-[var(--m-body)]`}>
@@ -43,22 +42,24 @@ export function PreparationChecklist() {
           </p>
         </div>
 
-        <ul className="border-t-2 border-[var(--m-dark)]">
+        <ul className="divide-y divide-[var(--m-border)]">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex items-start gap-5 border-b border-[var(--m-border)] py-7">
+            <li key={step.title} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
               <input
                 type="checkbox"
                 id={`chk${i + 1}`}
-                className="check-box mt-0.5 h-7 w-7 shrink-0 cursor-pointer"
+                className="check-box mt-0.5 h-6 w-6 shrink-0 cursor-pointer"
               />
-              <div className="flex flex-col items-start gap-3">
-                <label htmlFor={`chk${i + 1}`} className="cursor-pointer text-[21px] font-bold leading-[1.3] tracking-[-0.01em]">
-                  {step.title}
-                </label>
-                <p className={`${textClass} text-[var(--m-body)]`}>{step.description}</p>
-                <span className="rounded-full bg-[var(--m-subtle)] px-3.5 py-1 text-[15px] font-semibold text-[var(--m-bull)]">
-                  {step.tag}
-                </span>
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                  <label htmlFor={`chk${i + 1}`} className="cursor-pointer text-lg font-bold leading-[1.35] tracking-[-0.01em]">
+                    {step.title}
+                  </label>
+                  <span className="shrink-0 rounded-full bg-[var(--m-subtle)] px-3 py-0.5 text-sm font-semibold text-[var(--m-bull)]">
+                    {step.tag}
+                  </span>
+                </div>
+                <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">{step.description}</p>
               </div>
             </li>
           ))}

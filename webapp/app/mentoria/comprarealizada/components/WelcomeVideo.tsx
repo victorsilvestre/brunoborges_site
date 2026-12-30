@@ -12,8 +12,8 @@ export function WelcomeVideo() {
 
   return (
     <section className="bg-[var(--m-subtle)]">
-      <div className={`${container} ${sectionPadding} grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.25fr_1fr]`}>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[var(--m-dark)] sm:aspect-video">
+      <div className={`${container} ${sectionPadding} grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]`}>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[var(--m-dark)] sm:aspect-video">
           {playing ? (
             <iframe
               className="h-full w-full"
@@ -38,8 +38,8 @@ export function WelcomeVideo() {
                 sizes="(min-width: 1024px) 340px, 50vw"
                 className="absolute right-[7%] top-[7%] w-[42%]"
               />
-              <span className="absolute left-[7%] top-1/2 flex h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--m-lime)] text-[var(--m-dark)] transition-transform group-hover:scale-105 sm:h-24 sm:w-24">
-                <Play aria-hidden="true" className="ml-1 h-9 w-9 fill-current" />
+              <span className="absolute left-[7%] top-1/2 flex h-16 w-16 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--m-lime)] text-[var(--m-dark)] transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
+                <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-current" />
               </span>
               <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[16px] bg-white px-4 py-3 text-left text-[15px] font-bold sm:inset-x-5 sm:bottom-5 sm:px-5">
                 Boas-vindas à Mentoria TDS
@@ -49,9 +49,9 @@ export function WelcomeVideo() {
           )}
         </div>
 
-        <div className="flex flex-col items-start gap-5">
+        <div className="flex flex-col items-start gap-4">
           <Eyebrow>Uma mensagem do Bruno Borges</Eyebrow>
-          <h3 className="text-balance text-[clamp(1.75rem,3.1vw,2.625rem)] font-bold leading-[1.1] tracking-[-0.03em]">
+          <h3 className="text-balance text-[clamp(1.5rem,2.5vw,2.125rem)] font-bold leading-[1.14] tracking-[-0.025em]">
             Conheça um pouco mais sobre o Bruno e a Mentoria TDS
           </h3>
           <p className={`${textClass} text-[var(--m-body)]`}>
@@ -59,7 +59,7 @@ export function WelcomeVideo() {
             trajetória que o trouxe até aqui e compartilha o que você pode
             esperar da Mentoria e do Método TDS.
           </p>
-          <ul className="flex flex-col gap-3 text-[17px] font-semibold">
+          <ul className="flex flex-col gap-2.5 text-base font-semibold">
             {topics.map((topic) => (
               <li key={topic} className="flex items-center gap-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime)]">

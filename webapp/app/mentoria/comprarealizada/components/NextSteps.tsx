@@ -1,5 +1,5 @@
 import { MonitorCog, PlayCircle, Users } from "lucide-react";
-import { container, ExternalButton, SectionHeader, sectionPadding } from "../../components/ui";
+import { container, ExternalButton, sectionPadding, textClass, titleClass } from "../../components/ui";
 import { MEMBERS_AREA_URL } from "../config";
 
 const steps = [
@@ -38,42 +38,44 @@ const steps = [
 export function NextSteps() {
   return (
     <section id="passos" className={`${container} ${sectionPadding}`}>
-      <SectionHeader
-        eyebrow="Comece por Aqui"
-        title="3 passos simples para deixar tudo pronto antes da primeira aula."
-      >
-        Reserve alguns minutos para concluir essas etapas antes do início da
-        Mentoria. Assim, você já chega preparado.
-      </SectionHeader>
+      <div className="mb-8 flex flex-col gap-3 lg:mb-10 lg:items-center lg:text-center">
+        <h2 className={`${titleClass} lg:max-w-[44rem]`}>
+          3 passos simples para deixar tudo pronto antes da primeira aula.
+        </h2>
+        <p className={`${textClass} max-w-[40rem] text-[var(--m-body)]`}>
+          Reserve alguns minutos para concluir essas etapas antes do início da
+          Mentoria. Assim, você já chega preparado.
+        </p>
+      </div>
 
-      <ol className="grid gap-4 lg:grid-cols-3">
+      <ol className="grid gap-3 lg:grid-cols-3">
         {steps.map(({ num, icon: Icon, badge, title, body, button, note, highlight }) => (
           <li
             key={num}
-            className={`flex flex-col gap-4 rounded-[28px] p-7 sm:p-9 ${
+            className={`flex flex-col gap-2.5 rounded-[24px] p-6 sm:p-7 ${
               highlight ? "on-dark bg-[var(--m-dark)] text-white" : "bg-[var(--m-subtle)]"
             }`}
           >
-            <div className="flex min-h-9 flex-wrap items-center justify-between gap-3">
-              <span className={`flex items-center gap-2.5 text-[17px] font-bold ${highlight ? "text-[var(--m-lime)]" : ""}`}>
-                <Icon aria-hidden="true" className="h-6 w-6 shrink-0" />
+            <div className="flex min-h-8 flex-wrap items-center justify-between gap-3">
+              <span className={`flex items-center gap-2.5 text-[15px] font-bold ${highlight ? "text-[var(--m-lime)]" : ""}`}>
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
                 {num}
               </span>
               {badge && (
-                <span className="rounded-full bg-[var(--m-lime)] px-3.5 py-1 text-sm font-semibold text-[var(--m-dark)]">
+                <span className="rounded-full bg-[var(--m-lime)] px-3 py-0.5 text-[13px] font-semibold text-[var(--m-dark)]">
                   {badge}
                 </span>
               )}
             </div>
-            <h3 className="mt-3 text-balance text-[27px] font-bold leading-[1.15] tracking-[-0.02em]">{title}</h3>
+            <h3 className="text-balance text-xl font-bold leading-[1.28] tracking-[-0.012em]">{title}</h3>
             <p className={`text-pretty text-base leading-[1.62] ${highlight ? "text-[var(--m-on-dark)]" : "text-[var(--m-body)]"}`}>
               {body}
             </p>
-            <div className="mt-auto flex flex-col gap-3 pt-3">
+            <div className="mt-auto flex flex-col gap-2 pt-3">
               <ExternalButton href={MEMBERS_AREA_URL} tone={highlight ? "lime" : "dark"}>
                 {button}
               </ExternalButton>
-              <p className={`text-balance text-center text-[15px] ${highlight ? "text-[var(--m-on-dark)]" : "text-[var(--m-caption)]"}`}>{note}</p>
+              <p className={`text-balance text-center text-sm ${highlight ? "text-[var(--m-on-dark)]" : "text-[var(--m-caption)]"}`}>{note}</p>
             </div>
           </li>
         ))}
