@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   ArrowRight,
 } from "lucide-react";
+import { TURMA } from "../../config";
 
 const MEMBERS_AREA_URL = "https://alunos.traderbrunoborges.com.br/";
 
@@ -72,7 +73,7 @@ export function PurchaseHero() {
                     Primeira aula
                   </div>
                   <div className="text-xs font-bold text-[var(--m-dark)]">
-                    29/09 às 19h00
+                    {TURMA.inicioAulas.curto}
                   </div>
                 </div>
               </div>
@@ -97,7 +98,7 @@ export function PurchaseHero() {
                 <div className="flex items-center justify-between pb-3 border-b border-dashed border-[var(--m-border)]">
                   <span className="text-[var(--m-caption)]">TURMA</span>
                   <span className="text-[var(--m-dark)] font-bold text-right">
-                    Setembro/26
+                    {TURMA.nome}
                   </span>
                 </div>
                 <div className="flex items-center justify-between pb-3 border-b border-dashed border-[var(--m-border)]">
@@ -105,7 +106,7 @@ export function PurchaseHero() {
                     INÍCIO DAS AULAS
                   </span>
                   <span className="text-[var(--m-bull)] font-bold">
-                    29/09/2026 às 19:00
+                    {TURMA.inicioAulas.comAno}
                   </span>
                 </div>
                 <div className="flex items-center justify-between pb-3 border-b border-dashed border-[var(--m-border)]">

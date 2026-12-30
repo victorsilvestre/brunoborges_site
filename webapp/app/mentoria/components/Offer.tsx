@@ -6,7 +6,7 @@ import {
   ArrowRight,
   BadgeCheck,
 } from "lucide-react";
-import { HOTMART_URL } from "../config";
+import { HOTMART_URL, TURMA } from "../config";
 
 const included = [
   { bold: "60 dias de Mentoria TDS", rest: " com encontros práticos" },
@@ -59,11 +59,14 @@ export function Offer() {
           <div className="bg-[var(--m-dark)] text-white px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wide">
             <div className="flex items-center gap-2">
               <CalendarCheck className="text-[var(--m-bull)] w-[18px] h-[18px]" />
-              <span>Inscrições abertas: 17/09/2026</span>
+              <span>
+                Inscrições: {TURMA.inscricoes.abertura} até{" "}
+                {TURMA.inscricoes.fim}
+              </span>
             </div>
             <div className="flex items-center gap-2 text-[var(--m-bull-light)]">
               <Flag className="w-[18px] h-[18px]" />
-              <span>Início das aulas: 29/09/2026</span>
+              <span>Início das aulas: {TURMA.inicioAulas.curto}</span>
             </div>
           </div>
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { SESSAO } from "../../salaeducacional/config";
+import { TURMA } from "../config";
 
 const WHATSAPP_URL =
   "https://wa.me/5562982612893?text=" +
@@ -49,7 +50,7 @@ const faqs = [
   },
   {
     q: "10. As vagas para essa turma são mesmo limitadas?",
-    a: "São limitadas de verdade, porque o suporte é dado pessoalmente pelo Bruno — não é um curso gravado escalado para milhares de pessoas ao mesmo tempo. As inscrições ficam abertas até 29/09/2026 ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.",
+    a: `São limitadas de verdade, porque o suporte é dado pessoalmente pelo Bruno — não é um curso gravado escalado para milhares de pessoas ao mesmo tempo. As inscrições ficam abertas até ${TURMA.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.`,
   },
 ];
 

@@ -7,6 +7,7 @@ import {
   ArrowRight,
   BadgeCheck,
 } from "lucide-react";
+import { TURMA } from "../config";
 
 export function Hero() {
   return (
@@ -153,7 +154,7 @@ export function Hero() {
                 <span>
                   Próxima turma com vagas limitadas. Inscrições abertas até{" "}
                   <strong className="text-[var(--m-dark)] font-bold">
-                    29/09/26
+                    {TURMA.inscricoes.fim}
                   </strong>{" "}
                   ou enquanto houver vagas.
                 </span>
