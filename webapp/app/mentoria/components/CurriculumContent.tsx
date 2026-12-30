@@ -111,17 +111,17 @@ export function CurriculumContent() {
             mercado.
           </p>
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-x-5 sm:gap-x-12">
+        <ul className="mt-4 grid grid-cols-2 gap-x-5 sm:gap-x-10">
           {setups.map(({ icon: Icon, name }) => (
             <li
               key={name}
-              className="flex items-center gap-3 border-b border-[var(--m-border)] py-3 text-[15px] font-semibold leading-snug sm:gap-4 sm:text-[17px]"
+              className="flex items-center gap-2.5 border-b border-[var(--m-border)] py-1.5 text-[15px] font-semibold leading-[1.25] sm:gap-3 sm:text-base"
             >
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime-soft)] sm:h-10 sm:w-10"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime-soft)]"
               >
-                <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+                <Icon className="h-[15px] w-[15px]" />
               </span>
               {name}
             </li>
