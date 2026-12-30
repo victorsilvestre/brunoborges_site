@@ -39,8 +39,9 @@ export function Hero() {
             <p className={`${textClass} text-[var(--m-body)] lg:text-lg lg:leading-[1.62]`}>
               Uma mentoria ao vivo de Price Action para quem quer construir uma
               leitura própria do mercado, entender o comportamento do preço e
-              desenvolver um operacional com o método de quem tem mais de 7&nbsp;anos
-              de mercado e já formou mais de 1.400 Traders De Sucesso.
+              desenvolver um operacional com o método que já formou mais de 1.400
+              traders de sucesso, criado por um mentor há mais de sete anos no
+              mercado.
             </p>
             <div className="flex w-full flex-col gap-3 border-t border-[var(--m-border)] pt-5">
               <p className="flex items-center gap-2.5 text-base font-semibold">
