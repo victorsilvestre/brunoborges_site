@@ -65,7 +65,7 @@ export function Diagnostic() {
         </ul>
       </div>
 
-      <p className="mt-12 text-pretty border-t-2 border-[var(--m-dark)] pt-7 text-[clamp(1.1875rem,1.9vw,1.5rem)] font-semibold leading-[1.42] tracking-[-0.012em] lg:mt-16">
+      <p className="dashed-top mx-auto mt-12 max-w-[38rem] text-balance pt-8 text-center text-[clamp(1.1875rem,1.9vw,1.5rem)] font-semibold leading-[1.42] tracking-[-0.012em] lg:mt-16">
         A Mentoria Trader de Sucesso foi criada para transformar o conhecimento
         do mercado em um processo de leitura, análise, execução e evolução
         pessoal do trader.

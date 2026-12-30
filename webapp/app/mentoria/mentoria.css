@@ -110,6 +110,11 @@ html:has(.mentoria-page dialog[open]) {
   outline-color: var(--m-lime);
 }
 
+/* Linha tracejada leve acima de um texto, na largura dele: liga partes do mesmo bloco. */
+.mentoria-page .dashed-top {
+  background: repeating-linear-gradient(to right, #B4BEAB 0 9px, transparent 9px 17px) top / 100% 2px no-repeat;
+}
+
 /* Trecho marcado como caneta marca-texto. */
 .mentoria-page .marker {
   background-image: linear-gradient(transparent 60%, var(--m-lime-soft) 60%, var(--m-lime-soft) 93%, transparent 93%);

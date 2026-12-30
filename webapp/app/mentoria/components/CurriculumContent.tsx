@@ -71,7 +71,7 @@ export function CurriculumContent() {
         <h2 className={titleClass}>
           Da leitura do gráfico à construção do seu operacional.{" "}
           <span className="lg:block">
-            <span className="marker">Entenda o conteúdo da Mentoria TDS.</span>
+            <span className="marker">Conheça o conteúdo da Mentoria TDS.</span>
           </span>
         </h2>
         <p className={`${textClass} max-w-[54rem] text-[var(--m-body)]`}>
@@ -83,9 +83,9 @@ export function CurriculumContent() {
         </p>
       </div>
 
-      <div className="border-t-2 border-[var(--m-dark)] pt-8">
+      <div>
         <div className="flex max-w-[40rem] flex-col gap-2.5">
-          <h3 className={subtitleClass}>Primeiro, você aprende a ler o mercado.</h3>
+          <h3 className={`dashed-top w-fit pt-6 ${subtitleClass}`}>Primeiro, você aprende a ler o mercado.</h3>
           <p className={`${textClass} text-[var(--m-body)]`}>
             Aqui você constrói os fundamentos que dão sentido ao gráfico e
             sustentam todo o Método Trader De Sucesso.
@@ -102,9 +102,9 @@ export function CurriculumContent() {
         </div>
       </div>
 
-      <div className="mt-14 border-t-2 border-[var(--m-dark)] pt-8">
+      <div className="mt-12">
         <div className="flex max-w-[40rem] flex-col gap-2.5">
-          <h3 className={subtitleClass}>Depois, aprende a transformar leitura em decisão.</h3>
+          <h3 className={`dashed-top w-fit pt-6 ${subtitleClass}`}>Depois, aprende a transformar leitura em decisão.</h3>
           <p className={`${textClass} text-[var(--m-body)]`}>
             Com essa base construída, você conecta as peças do operacional e
             entende como aplicá-las em diferentes contextos e movimentos do
