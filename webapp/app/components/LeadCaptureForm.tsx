@@ -4,8 +4,9 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import type { BrevoFeedback } from '@/lib/brevo/errors';
-import { maskBrazilianPhone } from '@/lib/phone';
+import { DEFAULT_COUNTRY } from '@/lib/countries';
 import { captureUtms, getUtms } from '@/lib/utm';
+import { PhoneField } from './PhoneField';
 
 interface LeadCaptureFormProps {
   source: string;
@@ -35,6 +36,7 @@ export function LeadCaptureForm({
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<BrevoFeedback | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -67,7 +69,7 @@ export function LeadCaptureForm({
       const res = await fetch('/api/brevo/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, email, whatsapp, source, utm: getUtms() }),
+        body: JSON.stringify({ nome, email, whatsapp, country, source, utm: getUtms() }),
       });
 
       const data = await res.json();
@@ -134,26 +136,16 @@ export function LeadCaptureForm({
 
       <div>
         <label htmlFor={`whatsapp-${source}`} className={labelBase}>WhatsApp</label>
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className={`absolute left-4 top-1/2 -translate-y-1/2 text-sm pointer-events-none ${
-              isDark ? 'text-white/50' : 'text-[var(--dark-medium)]'
-            }`}
-          >
-            +55
-          </span>
-          <input
-            id={`whatsapp-${source}`}
-            type="tel"
-            placeholder="(11) 99999-9999"
-            value={whatsapp}
-            onChange={e => setWhatsapp(maskBrazilianPhone(e.target.value))}
-            required
-            autoComplete="tel-national"
-            className={`${inputBase} pl-13`}
-          />
-        </div>
+        <PhoneField
+          id={`whatsapp-${source}`}
+          value={whatsapp}
+          country={country}
+          isDark={isDark}
+          onChange={(value, iso) => {
+            setWhatsapp(value);
+            setCountry(iso);
+          }}
+        />
       </div>
 
       {feedback && (

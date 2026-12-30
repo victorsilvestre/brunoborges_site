@@ -5,6 +5,21 @@ export interface BrevoFeedback {
   message: string;
 }
 
+const INVALID_PHONE_BRAZIL: BrevoFeedback = {
+  type: 'error',
+  message:
+    'Confira o WhatsApp: digite o DDD e o número com o 9, como em (11) 99999-9999. Se o número for de outro país, troque o +55 ao lado.',
+};
+
+/** Mensagem de telefone inválido conforme o país escolhido no formulário. */
+export function invalidPhoneFeedback(country: { iso: string; name: string; dialCode: string }): BrevoFeedback {
+  if (country.iso === 'BR') return INVALID_PHONE_BRAZIL;
+  return {
+    type: 'error',
+    message: `Confira o WhatsApp: o número não é válido para o país escolhido (${country.name}, +${country.dialCode}).`,
+  };
+}
+
 // Mapeamento de erros de validação interna da route (antes de chamar a Brevo).
 // Para alterar mensagens, edite este arquivo.
 export const INTERNAL_ERROR_MAP = {
@@ -16,10 +31,7 @@ export const INTERNAL_ERROR_MAP = {
     type: 'error' as BrevoErrorType,
     message: 'O e-mail informado é inválido. Verifique e tente novamente.',
   },
-  invalid_whatsapp: {
-    type: 'error' as BrevoErrorType,
-    message: 'Confira o WhatsApp: digite o DDD e o número com o 9, como em (11) 99999-9999.',
-  },
+  invalid_whatsapp: INVALID_PHONE_BRAZIL,
   server_error: {
     type: 'error' as BrevoErrorType,
     message: 'Ocorreu um erro inesperado. Tente novamente em alguns instantes.',
@@ -39,10 +51,7 @@ export const BREVO_ERROR_MAP: Record<string, BrevoFeedback> = {
     type: 'error',
     message: 'O e-mail informado é inválido. Verifique e tente novamente.',
   },
-  invalid_parameter_phone: {
-    type: 'error',
-    message: 'Confira o WhatsApp: digite o DDD e o número com o 9, como em (11) 99999-9999.',
-  },
+  invalid_parameter_phone: INVALID_PHONE_BRAZIL,
   missing_parameter: {
     type: 'error',
     message: 'Preencha todos os campos antes de continuar.',

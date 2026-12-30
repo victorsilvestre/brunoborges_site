@@ -70,15 +70,22 @@
     --glow-green: 0 4px 16px rgba(162, 203, 16, 0.35);
 }
 
-.maratona-stitch .form-card :where(input, textarea) {
+.maratona-stitch .form-card :where(input, textarea, .field-group) {
     background-color: var(--surface);
     border: 1px solid var(--surface-bright);
     color: var(--text-main);
 }
-.maratona-stitch .form-card :where(input, textarea):focus {
+.maratona-stitch .form-card :where(input, textarea):focus,
+.maratona-stitch .form-card .field-group:focus-within {
     border-color: var(--primary);
     box-shadow: 0 0 0 1px var(--primary);
     outline: none;
+}
+/* No campo de telefone, borda e foco ficam no conjunto (país + número). */
+.maratona-stitch .form-card .field-group input {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 /* Desvanece a imagem do Hero apenas na base, integrando com o conteúdo abaixo */

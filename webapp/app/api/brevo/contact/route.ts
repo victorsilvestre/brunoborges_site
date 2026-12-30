@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BREVO_CAMPAIGNS } from '@/lib/brevo/campaigns';
-import { resolveBrevoError, BREVO_SUCCESS, INTERNAL_ERROR_MAP } from '@/lib/brevo/errors';
-import { toE164Brazil } from '@/lib/phone';
+import {
+  resolveBrevoError,
+  invalidPhoneFeedback,
+  BREVO_ERROR_MAP,
+  BREVO_SUCCESS,
+  INTERNAL_ERROR_MAP,
+} from '@/lib/brevo/errors';
+import { toE164 } from '@/lib/phone-international';
 import { UTM_KEYS } from '@/lib/utm';
 
 function isValidEmail(email: string): boolean {
@@ -48,10 +54,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Requisição inválida.' }, { status: 400 });
   }
 
-  const { nome, email, whatsapp, source, utm } = body as {
+  const { nome, email, whatsapp, country, source, utm } = body as {
     nome?: string;
     email?: string;
     whatsapp?: string;
+    /** Sigla do país do telefone. Sem ela, assume Brasil. */
+    country?: string;
     source?: string;
     utm?: Record<string, unknown>;
   };
@@ -75,10 +83,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, feedback: INTERNAL_ERROR_MAP.invalid_email });
   }
 
-  const phone = toE164Brazil(whatsapp);
-  if (!phone) {
-    return NextResponse.json({ ok: false, feedback: INTERNAL_ERROR_MAP.invalid_whatsapp });
+  const resolved = toE164(whatsapp, country);
+  if (!resolved?.phone) {
+    const feedback = resolved ? invalidPhoneFeedback(resolved.country) : INTERNAL_ERROR_MAP.invalid_whatsapp;
+    return NextResponse.json({ ok: false, feedback });
   }
+  const { phone } = resolved;
 
   const campaign = BREVO_CAMPAIGNS[source];
   if (!campaign) {
@@ -128,7 +138,9 @@ export async function POST(req: NextRequest) {
   const errBody = await brevoRes.json().catch(() => ({})) as { code?: string; message?: string };
   console.error('[Brevo] Erro ao criar contato:', errBody);
 
-  const feedback = resolveBrevoError(errBody.code ?? 'unknown', errBody.message ?? '');
+  const mapped = resolveBrevoError(errBody.code ?? 'unknown', errBody.message ?? '');
+  const feedback =
+    mapped === BREVO_ERROR_MAP.invalid_parameter_phone ? invalidPhoneFeedback(resolved.country) : mapped;
 
   return NextResponse.json({ ok: false, feedback }, { status: 200 });
 }
