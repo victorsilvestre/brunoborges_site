@@ -1,27 +1,30 @@
 "use client";
 
+import { MARATONA } from "@/site.config";
+
+const getLabel = (i: number) => {
+    const { dia, data } = MARATONA.aulas[i];
+    return `AULA ${i + 1} — ${dia.toUpperCase()} — ${data} — ${MARATONA.horario.toUpperCase()}`;
+};
+
 export function Schedule() {
     const classes = [
         {
-            label: "AULA 1 — TERÇA — 05/01 — 20H",
             title: "Conheça e aplique o operacional lucrativo mais simples de Day Trade",
             description: "",
             highlight: false,
         },
         {
-            label: "AULA 2 — QUARTA — 06/01 — 20H",
             title: "Utilize a melhor região para fazer entradas no mercado",
             description: "",
             highlight: true,
         },
         {
-            label: "AULA 3 — QUINTA — 07/01 — 20H",
             title: "Aumente a sua mão do jeito certo e veja os seus resultados evoluírem",
             description: "",
             highlight: false,
         },
         {
-            label: "AULA 4 — SEXTA — 08/01 — 20H",
             title: "Conteúdo surpresa: inscreva-se na Maratona para descobrir.",
             description: "",
             highlight: false,
@@ -59,7 +62,7 @@ export function Schedule() {
                                         : "bg-[var(--primary)]/10 text-[var(--primary)]"
                                 }`}
                             >
-                                {item.label}
+                                {getLabel(i)}
                             </div>
                             <h3 className="text-xl font-display-stitch font-bold mb-4 text-[var(--text-main)]">
                                 {item.title}

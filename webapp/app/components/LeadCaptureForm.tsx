@@ -4,7 +4,9 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import type { BrevoFeedback } from '@/lib/brevo/errors';
+import { DEFAULT_COUNTRY } from '@/lib/countries';
 import { captureUtms, getUtms } from '@/lib/utm';
+import { PhoneField } from './PhoneField';
 
 interface LeadCaptureFormProps {
   source: string;
@@ -12,14 +14,6 @@ interface LeadCaptureFormProps {
   buttonLabel?: string;
   variant?: 'dark' | 'light';
   successMessage?: string;
-}
-
-function applyWhatsappMask(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
-  if (digits.length === 0) return '';
-  if (digits.length <= 2) return `(${digits}`;
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
 const feedbackStyles: Record<BrevoFeedback['type'], string> = {
@@ -42,6 +36,7 @@ export function LeadCaptureForm({
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<BrevoFeedback | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -74,7 +69,7 @@ export function LeadCaptureForm({
       const res = await fetch('/api/brevo/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, email, whatsapp, source, utm: getUtms() }),
+        body: JSON.stringify({ nome, email, whatsapp, country, source, utm: getUtms() }),
       });
 
       const data = await res.json();
@@ -141,15 +136,15 @@ export function LeadCaptureForm({
 
       <div>
         <label htmlFor={`whatsapp-${source}`} className={labelBase}>WhatsApp</label>
-        <input
+        <PhoneField
           id={`whatsapp-${source}`}
-          type="tel"
-          placeholder="(11) 99999-9999"
           value={whatsapp}
-          onChange={e => setWhatsapp(applyWhatsappMask(e.target.value))}
-          required
-          autoComplete="tel"
-          className={inputBase}
+          country={country}
+          isDark={isDark}
+          onChange={(value, iso) => {
+            setWhatsapp(value);
+            setCountry(iso);
+          }}
         />
       </div>
 

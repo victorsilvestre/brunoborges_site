@@ -1,3 +1,5 @@
+import { container, sectionPadding, textClass, titleClass } from "../../components/ui";
+
 const steps = [
   {
     title: "1. Reserve os horários das aulas na sua agenda",
@@ -27,58 +29,41 @@ const steps = [
 
 export function PreparationChecklist() {
   return (
-    <section
-      className="w-full bg-[var(--m-surface)] border-b border-[var(--m-border)] py-14 lg:py-20"
-      id="checklist"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--m-subtle)] border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-            Preparação Inicial
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl text-[var(--m-dark)] font-bold tracking-tight">
+    <section id="checklist" className={`${container} ${sectionPadding}`}>
+      <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.85fr_1fr]">
+        <div className="sticky-column flex flex-col gap-4 [--column-half:8rem]">
+          <h2 className={titleClass}>
             Organize sua rotina para aproveitar melhor a Mentoria Trader de Sucesso.
           </h2>
-          <p className="mt-3 text-base text-[var(--m-body)] leading-relaxed">
+          <p className={`${textClass} text-[var(--m-body)]`}>
             Antes das aulas começarem, prepare um espaço, uma rotina e alguns
             hábitos simples para estudar com mais atenção e aproveitar melhor
             cada encontro.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <ul className="divide-y divide-[var(--m-border)]">
           {steps.map((step, i) => (
-            <div
-              key={i}
-              className="p-5 bg-white border border-[var(--m-border)] rounded-lg flex items-start gap-4 hover:border-[var(--m-bull)] transition-all shadow-sm"
-            >
-              <div className="pt-0.5">
-                <input
-                  type="checkbox"
-                  id={`chk${i + 1}`}
-                  className="w-5 h-5 text-[var(--m-bull)] rounded border-[var(--m-border)] focus:ring-[var(--m-bull)]"
-                />
-              </div>
-              <div className="flex-grow">
-                <div className="flex items-center justify-between gap-3 mb-1">
-                  <label
-                    htmlFor={`chk${i + 1}`}
-                    className="font-[family-name:var(--m-font-display)] text-base font-bold text-[var(--m-dark)] cursor-pointer"
-                  >
+            <li key={step.title} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
+              <input
+                type="checkbox"
+                id={`chk${i + 1}`}
+                className="check-box mt-0.5 h-6 w-6 shrink-0 cursor-pointer"
+              />
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                  <label htmlFor={`chk${i + 1}`} className="cursor-pointer text-lg font-bold leading-[1.35] tracking-[-0.01em]">
                     {step.title}
                   </label>
-                  <span className="shrink-0 font-[family-name:var(--m-font-mono)] text-[11px] text-[var(--m-bull)] font-semibold bg-[var(--m-bull-bg)] px-2 py-0.5 rounded border border-[var(--m-bull-border)]">
+                  <span className="shrink-0 rounded-full bg-[var(--m-subtle)] px-3 py-0.5 text-sm font-semibold text-[var(--m-bull)]">
                     {step.tag}
                   </span>
                 </div>
-                <p className="text-sm text-[var(--m-body)] leading-relaxed">
-                  {step.description}
-                </p>
+                <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">{step.description}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -1,10 +1,11 @@
-import { Users, ArrowRight } from "lucide-react";
-
-const MEMBERS_AREA_URL = "https://alunos.traderbrunoborges.com.br/";
+import { ArrowRight, Check } from "lucide-react";
+import { container, ExternalButton, sectionPadding, textClass, titleClass } from "../../components/ui";
+import { MEMBERS_AREA_URL } from "../config";
 
 const phases = [
     {
-        badge: "FASE 01 · CONSTRUA A BASE",
+        num: "Fase 01",
+        name: "Construa a base",
         title: "Aprenda a entender o que o gráfico está mostrando.",
         description:
             "Tudo começa pelos fundamentos que sustentam o Método TDS. Você aprende a interpretar o preço, reconhecer regiões importantes e entender o contexto antes de pensar em qualquer estratégia.",
@@ -17,7 +18,8 @@ const phases = [
         ],
     },
     {
-        badge: "FASE 02 · AMPLIE SEU REPERTÓRIO",
+        num: "Fase 02",
+        name: "Amplie seu repertório",
         title: "Conheça estratégias e setups construídos a partir dessa leitura.",
         description:
             "Com a base formada, você começa a entender diferentes formas de aplicar a leitura do mercado. Entram aqui estratégias, setups autorais e variações operacionais que ajudam a enxergar oportunidades em diferentes contextos.",
@@ -30,7 +32,8 @@ const phases = [
         ],
     },
     {
-        badge: "FASE 03 · LEVE PARA A PRÁTICA",
+        num: "Fase 03",
+        name: "Leve para a prática",
         title: "Aplique, revise, tire dúvidas e desenvolva sua própria leitura.",
         description:
             "O aprendizado ganha profundidade quando você começa a observar o método em situações reais, revisar operações e discutir suas dúvidas. É nessa etapa que as peças começam a se conectar ao seu próprio operacional.",
@@ -44,64 +47,76 @@ const phases = [
     },
 ];
 
+/* As fases vão ganhando cor: o contraste acompanha o avanço do aluno. */
+const looks = [
+    {
+        card: "rounded-t-[32px] lg:rounded-tr-[10px] bg-white",
+        pill: "bg-[var(--m-subtle)] text-[var(--m-bull)]",
+        body: "text-[var(--m-body)]",
+        line: "border-[var(--m-border)]",
+        check: "text-[var(--m-bull)]",
+    },
+    {
+        card: "bg-[var(--m-lime-soft)]",
+        pill: "bg-[var(--m-dark)] text-white",
+        body: "",
+        line: "border-[#B7CD66]",
+        check: "",
+    },
+    {
+        card: "lg:rounded-tr-[32px] bg-[var(--m-dark)] text-white",
+        pill: "bg-[var(--m-lime)] text-[var(--m-dark)]",
+        body: "text-[var(--m-on-dark)]",
+        line: "border-[var(--m-line-dark)]",
+        check: "text-[var(--m-lime)]",
+    },
+];
+
 export function Roadmap() {
     return (
-        <section className="w-full bg-[var(--m-subtle)] border-b border-[var(--m-border)] py-14 lg:py-20" id="cronograma">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-xl mb-12">
-                    <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-                        O Que Vem Pela Frente
-                    </div>
-                    <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl text-[var(--m-dark)] font-bold tracking-tight">
-                        Da construção da base à aplicação do Método TDS no mercado.
-                    </h2>
-                    <p className="mt-3 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
+        <section id="cronograma" className="bg-[var(--m-subtle)]">
+            <div className={`${container} ${sectionPadding}`}>
+                <div className="mb-8 flex flex-col gap-3 lg:mb-10 lg:items-center lg:text-center">
+                    <h2 className={`${titleClass} lg:max-w-[44rem]`}>Da construção da base à aplicação do Método TDS no mercado.</h2>
+                    <p className={`${textClass} max-w-[54rem] text-[var(--m-body)]`}>
                         Ao longo da Mentoria, você vai avançar por diferentes etapas de aprendizado: primeiro entende os fundamentos da leitura, depois amplia seu repertório com estratégias e setups, e então leva tudo isso para a prática com análise, revisão e acompanhamento.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <ol className="grid gap-1.5 lg:grid-cols-3">
                     {phases.map((phase, i) => (
-                        <div key={i} className="bg-white p-6 rounded-xl border border-[var(--m-border)] relative">
-                            <div className="flex items-center justify-between mb-4">
-                                <span className="font-[family-name:var(--m-font-mono)] text-xs font-bold text-[var(--m-bull)] bg-[var(--m-bull-bg)] border border-[var(--m-bull-border)] px-2.5 py-1 rounded">
-                                    {phase.badge}
-                                </span>
-                            </div>
-                            <h3 className="font-[family-name:var(--m-font-display)] text-lg font-bold text-[var(--m-dark)] mb-2">{phase.title}</h3>
-                            <p className="text-sm text-[var(--m-body)] leading-relaxed mb-4">{phase.description}</p>
-                            <ul className="font-[family-name:var(--m-font-mono)] text-xs text-[var(--m-caption)] space-y-2 pt-3 border-t border-[var(--m-border)]">
-                                {phase.bullets.map((bullet, j) => (
-                                    <li key={j} className="flex items-center gap-1.5 text-[var(--m-dark)]">
-                                        <span className="text-[var(--m-bull)]">•</span> {bullet}
+                        <li key={phase.num} className={`flex flex-col gap-3 rounded-[10px] p-6 sm:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid ${looks[i].card}`}>
+                            <p className="flex items-center gap-3">
+                                <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${looks[i].pill}`}>{phase.num}</span>
+                                <span className="text-xl font-bold leading-tight tracking-[-0.015em]">{phase.name}</span>
+                            </p>
+                            <h3 className="text-pretty text-[17px] font-semibold leading-[1.4]">{phase.title}</h3>
+                            <p className={`text-pretty text-[15px] leading-[1.6] ${looks[i].body}`}>{phase.description}</p>
+                            <ul className={`mt-1 flex flex-col gap-1.5 border-t pt-4 text-[15px] font-medium ${looks[i].line}`}>
+                                {phase.bullets.map((bullet) => (
+                                    <li key={bullet} className="flex items-start gap-2.5">
+                                        <Check aria-hidden="true" className={`mt-0.5 h-[18px] w-[18px] shrink-0 ${looks[i].check}`} strokeWidth={2.6} />
+                                        {bullet}
                                     </li>
                                 ))}
                             </ul>
-                        </div>
+                        </li>
                     ))}
-                </div>
+                </ol>
 
-                {/* Ongoing Support Banner */}
-                <div className="mt-8 p-6 bg-[var(--m-dark)] text-white rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <Users className="text-[var(--m-bull)] w-7 h-7" />
-                        <div>
-                            <h4 className="font-[family-name:var(--m-font-display)] text-base font-bold">Você não precisa passar por esse processo sozinho.</h4>
-                            <p className="text-xs text-slate-300 font-[family-name:var(--m-font-mono)]">O grupo da turma será um dos principais canais para acompanhar avisos, compartilhar dúvidas e manter contato com Bruno e com os outros alunos ao longo da Mentoria.</p>
-                        </div>
+                <div className="mt-1.5 flex flex-col gap-x-12 gap-y-5 rounded-[10px] rounded-b-[32px] bg-white p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex max-w-[42rem] flex-col gap-1.5">
+                        <h4 className="text-balance text-xl font-bold leading-[1.28] tracking-[-0.012em]">
+                            Você não precisa passar por esse processo sozinho.
+                        </h4>
+                        <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">
+                            O grupo da turma será um dos principais canais para acompanhar avisos, compartilhar dúvidas e manter contato com Bruno e com os outros alunos ao longo da Mentoria.
+                        </p>
                     </div>
-                    <div className="flex flex-col items-center md:items-end gap-1.5 flex-shrink-0">
-                        <a
-                            href={MEMBERS_AREA_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--m-bull)] hover:bg-[var(--m-bull-light)] text-white font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wider font-bold rounded transition-all shadow"
-                        >
-                            <span>Entrar no Grupo da Turma</span>
-                            <ArrowRight className="w-4 h-4" />
-                        </a>
-                    </div>
+                    <ExternalButton href={MEMBERS_AREA_URL} className="shrink-0">
+                        Entrar no Grupo da Turma
+                        <ArrowRight aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
+                    </ExternalButton>
                 </div>
             </div>
         </section>

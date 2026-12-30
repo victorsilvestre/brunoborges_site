@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
+import { LISTA_ESPERA_ID, MARATONA, MENTORIA } from "@/site.config";
 
 function YoutubeSvg({ className }: { className?: string }) {
     return (
@@ -52,21 +53,30 @@ const links = [
         icon: GlobeSvg,
         variant: "featured",
     },
-    {
-        label: "Lista de Espera Mentoria TDS",
-        url: "/mentoria/inscricoesencerradas",
-        icon: Send,
-        variant: "default",
-    },
-    {
-        label: "Conheça a Maratona",
-        url: "https://traderbrunoborges.com.br/maratona",
-        icon: GlobeSvg,
-        variant: "default",
-    },
+    // Com a compra liberada não há lista de espera.
+    ...(MENTORIA.inscricoes === "aberta"
+        ? []
+        : [
+              {
+                  label: "Lista de Espera Mentoria TDS",
+                  url: `/mentoria#${LISTA_ESPERA_ID}`,
+                  icon: Send,
+                  variant: "default",
+              },
+          ]),
+    ...(MARATONA.noAr
+        ? [
+              {
+                  label: "Conheça a Maratona",
+                  url: "https://traderbrunoborges.com.br/maratona",
+                  icon: GlobeSvg,
+                  variant: "default",
+              },
+          ]
+        : []),
     {
         label: "Grupo Exclusivo Maratona",
-        url: "https://t.me/+oMu6AtOYsBYyMzAx",
+        url: `https://t.me/+${MARATONA.grupoTelegram}`,
         icon: Send,
         variant: "default",
     },

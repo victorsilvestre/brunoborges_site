@@ -1,12 +1,7 @@
-import {
-  CalendarCheck,
-  Flag,
-  CheckCircle2,
-  Lock,
-  ArrowRight,
-  BadgeCheck,
-} from "lucide-react";
-import { HOTMART_URL } from "../config";
+import { ArrowRight, Bell, CalendarCheck, Check, Flag, Lock, ShieldCheck } from "lucide-react";
+import { MENTORIA, LISTA_ESPERA_ID, type InscricoesStatus } from "@/site.config";
+import { STATUS_CONTENT } from "./statusContent";
+import { buttonClass, container, ExternalButton, Eyebrow, sectionPadding, textClass } from "./ui";
 
 const included = [
   { bold: "60 dias de Mentoria TDS", rest: " com encontros práticos" },
@@ -32,144 +27,123 @@ const included = [
   },
 ];
 
-export function Offer() {
+export function Offer({ status }: { status: InscricoesStatus }) {
+  const { offerEyebrow, offerText, waitlist } = STATUS_CONTENT[status];
+
   return (
-    <section
-      className="w-full bg-[var(--m-surface)] border-b border-[var(--m-border)] py-16 lg:py-24"
-      id="inscricao"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--m-subtle)] border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-            Vagas Limitadas
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl lg:text-5xl text-[var(--m-dark)] font-bold tracking-tight">
+    <section id="inscricao" className="bg-[var(--m-lime)]">
+      {/* Com a compra liberada, o link da lista de espera cai na oferta. */}
+      {!waitlist && <span id={LISTA_ESPERA_ID} />}
+      <div className={`${container} ${sectionPadding}`}>
+        <div className="mx-auto mb-9 flex max-w-[44rem] flex-col items-center gap-4 text-center lg:mb-11">
+          <Eyebrow tone="dark">{offerEyebrow}</Eyebrow>
+          <h2 className="text-balance text-[clamp(1.875rem,3.8vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em]">
             Sua evolução no mercado pode começar aqui.
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
-            Garanta sua vaga na Mentoria Trader de Sucesso e tenha acesso a 60
-            dias de imersão direta com o Bruno Borges aprendendo o Método TDS.
+          <p className={`${textClass} max-w-[38rem]`}>
+            {offerText}
           </p>
         </div>
 
-        {/* Pricing Terminal Card */}
-        <div className="bg-white border-2 border-[var(--m-border)] rounded-xl shadow-xl overflow-hidden mb-10">
-          {/* Dates Header Banner */}
-          <div className="bg-[var(--m-dark)] text-white px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wide">
-            <div className="flex items-center gap-2">
-              <CalendarCheck className="text-[var(--m-bull)] w-[18px] h-[18px]" />
-              <span>Inscrições abertas: 17/09/2026</span>
-            </div>
-            <div className="flex items-center gap-2 text-[var(--m-bull-light)]">
-              <Flag className="w-[18px] h-[18px]" />
-              <span>Início das aulas: 29/09/2026</span>
-            </div>
-          </div>
-
-          <div className="p-6 sm:p-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Checklist Column */}
-              <div className="lg:col-span-7 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-[family-name:var(--m-font-display)] text-xl sm:text-2xl font-bold text-[var(--m-dark)] mb-5 uppercase tracking-wide">
-                    Tudo que está incluído:
-                  </h3>
-                  <ul className="space-y-3 text-sm text-[var(--m-body)]">
-                    {included.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="text-[var(--m-bull)] w-[18px] h-[18px] mt-0.5 flex-shrink-0" />
-                        <span>
-                          {item.bold && (
-                            <strong className="text-[var(--m-dark)] font-semibold">
-                              {item.bold}
-                            </strong>
-                          )}
-                          {item.rest}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-8 pt-4 border-t border-[var(--m-border)] flex items-center gap-2 text-[var(--m-caption)] font-[family-name:var(--m-font-mono)] text-[11px] uppercase">
-                  <Lock className="text-[var(--m-bull)] w-4 h-4" />
+        {/* Uma peça só: preço, o que está incluído e a garantia. No celular o preço vem primeiro. */}
+        <div className="mx-auto grid max-w-[62rem] overflow-hidden rounded-[28px] bg-white lg:grid-cols-[1.18fr_1fr]">
+          <div className="order-2 p-6 sm:p-9 lg:order-1">
+            <h3 className="mb-5 text-xl font-bold tracking-[-0.015em]">Tudo que está incluído:</h3>
+            <ul className="flex flex-col gap-3">
+              {included.map((item) => (
+                <li key={item.bold + item.rest} className="flex items-start gap-3 text-base leading-[1.45] text-[var(--m-body)]">
+                  <Check aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-bull)]" strokeWidth={3} />
                   <span>
-                    Pagamento seguro • Acesso instantâneo à plataforma
+                    {item.bold && <strong className="font-bold text-[var(--m-dark)]">{item.bold}</strong>}
+                    {item.rest}
                   </span>
-                </div>
-              </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-              {/* Pricing Terminal Column */}
-              <div className="lg:col-span-5 bg-[var(--m-subtle)] p-6 sm:p-8 rounded-lg border border-[var(--m-border)] flex flex-col justify-between">
-                <div>
-                  <span className="font-[family-name:var(--m-font-mono)] text-[10px] text-[var(--m-dark)] bg-white px-2.5 py-1 border border-[var(--m-border)] rounded uppercase font-bold tracking-wider inline-block mb-3">
-                    Valor Promocional da Turma
-                  </span>
-                  <div className="text-[var(--m-caption)] text-xs font-[family-name:var(--m-font-mono)] line-through mb-1">
-                    De R$ 4.199,00 por apenas:
-                  </div>
-                  <div className="mb-4">
-                    <span className="text-xs font-[family-name:var(--m-font-mono)] uppercase text-[var(--m-caption)]">
-                      12x de
-                    </span>
-                    <div className="font-[family-name:var(--m-font-display)] text-4xl sm:text-5xl text-[var(--m-dark)] font-bold tracking-tight my-1 tabular-nums">
-                      R$ 124,11
-                    </div>
-                    <span className="text-xs font-[family-name:var(--m-font-mono)] text-[var(--m-caption)]">
-                      no cartão de crédito
-                    </span>
-                  </div>
-                  <div className="p-3 bg-white border border-[var(--m-border)] rounded mb-5">
-                    <span className="text-xs text-[var(--m-caption)] block">
-                      Ou à vista com desconto:
-                    </span>
-                    <div className="font-[family-name:var(--m-font-mono)] text-xl text-[var(--m-bull)] font-bold tabular-nums">
-                      R$ 1.200,00
-                    </div>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <a
-                    className="w-full h-13 bg-[var(--m-bull)] hover:bg-[var(--m-bull-light)] text-white font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 transition-all shadow-md group"
-                    href={HOTMART_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>Garantir minha vaga</span>
-                    <ArrowRight className="w-[18px] h-[18px] group-hover:translate-x-1 transition-transform" />
-                  </a>
-                  <p className="text-center font-[family-name:var(--m-font-mono)] text-[10px] text-[var(--m-caption)] uppercase">
-                    Vagas limitadas para garantir o suporte direto
-                  </p>
-                </div>
-              </div>
+          <div className="on-dark order-1 flex flex-col items-start justify-center gap-4 bg-[var(--m-dark)] p-6 text-white sm:p-9 lg:order-2">
+            <p className="text-[15px] font-semibold text-[var(--m-lime)]">Valor Promocional da Turma</p>
+            <div className="text-base text-[var(--m-on-dark)]">
+              <p>
+                <s>De R$ 4.199,00</s> por apenas:
+              </p>
+              <p className="mt-3">12x de</p>
+              <p className="my-0.5 whitespace-nowrap text-[clamp(2.75rem,4.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white">
+                R$ 124,11
+              </p>
+              <p>no cartão de crédito</p>
             </div>
-          </div>
-        </div>
-
-        {/* Integrated Guarantee Box */}
-        <div className="bg-[var(--m-subtle)] p-6 sm:p-8 rounded-lg border border-[var(--m-border)] flex flex-col md:flex-row items-center gap-6">
-          <div className="w-16 h-16 bg-white border border-[var(--m-border)] rounded-lg flex items-center justify-center flex-shrink-0 text-[var(--m-bull)]">
-            <BadgeCheck className="w-9 h-9" />
-          </div>
-          <div className="space-y-2 flex-grow">
-            <h3 className="font-[family-name:var(--m-font-display)] text-xl sm:text-2xl text-[var(--m-dark)] font-bold">
-              15 dias para conhecer a Mentoria por dentro.
-            </h3>
-            <p className="text-sm sm:text-base text-[var(--m-body)] leading-relaxed">
-              Se durante os primeiros 15 dias de mentoria você achar que o
-              conteúdo não é para você, que o método não faz sentido ou
-              simplesmente não quiser continuar, basta solicitar o reembolso.
-              Devolveremos 100% do seu investimento sem questionamentos e sem
-              burocracia. O risco é todo nosso.
+            <p className="text-base text-[var(--m-on-dark)]">
+              Ou à vista com desconto: <strong className="whitespace-nowrap font-bold text-white">R$ 1.200,00</strong>
             </p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <span className="font-[family-name:var(--m-font-mono)] text-[10px] uppercase bg-white text-[var(--m-dark)] px-2.5 py-1 border border-[var(--m-border)] rounded">
-                Reembolso integral dentro do período
-              </span>
-              <span className="font-[family-name:var(--m-font-mono)] text-[10px] uppercase bg-white text-[var(--m-dark)] px-2.5 py-1 border border-[var(--m-border)] rounded">
-                Sem burocracia
-              </span>
+            {waitlist ? (
+              <a href={`#${LISTA_ESPERA_ID}`} className={`mt-1 ${buttonClass()}`}>
+                Entrar na lista de espera
+                <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
+              </a>
+            ) : (
+              <ExternalButton href={MENTORIA.hotmartUrl} className="mt-1">
+                Garantir minha vaga
+                <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
+              </ExternalButton>
+            )}
+            <div className="flex flex-col gap-1.5 text-sm text-[var(--m-on-dark)]">
+              <p>Vagas limitadas para garantir o suporte direto</p>
+              {waitlist ? (
+                <p className="flex items-start gap-2">
+                  <Bell aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--m-lime)]" />
+                  {waitlist.note}
+                </p>
+              ) : (
+                <p className="flex items-start gap-2">
+                  <Lock aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--m-lime)]" />
+                  Pagamento seguro • Acesso instantâneo à plataforma
+                </p>
+              )}
+            </div>
+            {status !== "encerrada" && (
+              <div className="mt-1 flex w-full flex-col gap-2 border-t border-[var(--m-line-dark)] pt-4 text-[15px]">
+                <p className="flex items-start gap-2.5">
+                  <CalendarCheck aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
+                  <span>
+                    <strong className="font-bold">Inscrições:</strong> {MENTORIA.turma.inscricoes.abertura} até {MENTORIA.turma.inscricoes.fim}
+                  </span>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Flag aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
+                  <span>
+                    <strong className="font-bold">Início das aulas:</strong> {MENTORIA.turma.inicioAulas.curto}
+                  </span>
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="order-3 flex flex-col gap-4 bg-[var(--m-subtle)] p-6 sm:flex-row sm:gap-6 sm:p-9 lg:col-span-2">
+            <span
+              aria-hidden="true"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime)]"
+            >
+              <ShieldCheck className="h-7 w-7" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-xl font-bold leading-[1.28] tracking-[-0.015em]">15 dias para conhecer a Mentoria por dentro.</h3>
+              <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">
+                Se durante os primeiros 15 dias de mentoria você achar que o
+                conteúdo não é para você, que o método não faz sentido ou
+                simplesmente não quiser continuar, basta solicitar o reembolso.
+                Devolveremos 100% do seu investimento sem questionamentos e sem
+                burocracia. O risco é todo nosso.
+              </p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1.5 pt-1 text-[15px] font-semibold">
+                {["Reembolso integral dentro do período", "Sem burocracia"].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--m-bull)]" strokeWidth={3} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

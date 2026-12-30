@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function CompraRealizadaPage() {
     return (
         <>
-            <main className="w-full bg-[var(--m-surface)]">
+            <main>
                 <PurchaseHero />
                 <NextSteps />
                 <WelcomeVideo />

@@ -1,12 +1,14 @@
 "use client";
 
+import { MARATONA } from "@/site.config";
+
 export function Benefits() {
     const items = [
         {
             n: "01",
             title: "Aulas ao vivo",
             description:
-                "Quatro noites com o Bruno, de 5 a 8/01, às 20h, com uma aula surpresa no último dia. As aulas não serão gravadas: ao vivo é onde você participa e tira as suas dúvidas na hora.",
+                `Quatro noites com o Bruno, de ${MARATONA.periodoCurto}, às ${MARATONA.horario}, com uma aula surpresa no último dia. As aulas não serão gravadas: ao vivo é onde você participa e tira as suas dúvidas na hora.`,
         },
         {
             n: "02",
@@ -43,7 +45,7 @@ export function Benefits() {
                             Tira-dúvidas ao vivo com o Bruno
                         </h3>
                         <p className="text-sm font-display-stitch font-bold uppercase tracking-wider text-[#d32f2f] mb-4">
-                            Segunda-feira, 11/01 • logo após a Live de Sucesso (20h30)
+                            {MARATONA.tiraDuvidas.dia}, {MARATONA.tiraDuvidas.data} • logo após a Live de Sucesso (20h30)
                         </p>
                         <p className="text-[var(--text-muted)] text-base">
                             Depois da Live de Sucesso, o Bruno abre uma sala no Zoom só para quem se inscreveu na Maratona. É a sua chance de conversar direto com ele: tirar dúvidas, falar sobre o mercado e perguntar sobre o método. O link chega pelo grupo do Telegram.

@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
 import { SESSAO } from "../../salaeducacional/config";
+import type { InscricoesStatus } from "@/site.config";
+import { STATUS_CONTENT } from "./statusContent";
+import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
 
 const WHATSAPP_URL =
   "https://wa.me/5562982612893?text=" +
@@ -10,7 +13,7 @@ const WHATSAPP_URL =
     "Olá! Queria mais informações sobre a Mentoria Trader de Sucesso.",
   );
 
-const faqs = [
+const getFaqs = (status: InscricoesStatus) => [
   {
     q: "1. Sou iniciante e nunca operei ao vivo. Consigo acompanhar?",
     a: "Sim. A mentoria foi estruturada em uma lógica progressiva que começa pelos fundamentos absolutos da leitura candle a candle e movimentação do preço, muito antes de falar em estratégia. Você não precisa saber nada de Day Trade para começar — só precisar querer aprender do jeito certo. E se já opera há um tempo mas ainda não tem consistência, a mentoria também serve para organizar o que você já sabe dentro de um método só.",
@@ -37,7 +40,7 @@ const faqs = [
   },
   {
     q: "7. Quanto custa e quais são as formas de pagamento?",
-    a: "O valor cheio é R$ 4.199,00, mas a turma atual tem condição promocional: R$ 1.200,00 à vista no PIX ou Boleto, ou 12x de R$ 124,11 no cartão de crédito (com possibilidade de usar dois cartões para facilitar a aprovação). É o mesmo acesso completo, incluindo os bônus, independente da forma de pagamento escolhida.",
+    a: STATUS_CONTENT[status].faqPrice,
   },
   {
     q: "8. Preciso ter uma quantia grande de capital para começar a aplicar o método?",
@@ -49,80 +52,74 @@ const faqs = [
   },
   {
     q: "10. As vagas para essa turma são mesmo limitadas?",
-    a: "São limitadas de verdade, porque o suporte é dado pessoalmente pelo Bruno — não é um curso gravado escalado para milhares de pessoas ao mesmo tempo. As inscrições ficam abertas até 29/09/2026 ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.",
+    a: STATUS_CONTENT[status].faqSeats,
   },
 ];
 
-export function FAQ() {
+export function FAQ({ status }: { status: InscricoesStatus }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section
-      className="w-full bg-[var(--m-subtle)] border-b border-[var(--m-border)] py-16 lg:py-24"
-      id="faq"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-            Perguntas Frequentes
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl lg:text-5xl text-[var(--m-dark)] font-bold tracking-tight">
-            Tire todas as suas dúvidas sobre a Mentoria TDS
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
+    <section id="faq" className={`${container} ${sectionPadding}`}>
+      <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.8fr_1fr]">
+        <div className="sticky-column flex flex-col items-start gap-5">
+          <Eyebrow>Perguntas Frequentes</Eyebrow>
+          <h2 className={titleClass}>Tire todas as suas dúvidas sobre a Mentoria TDS</h2>
+          <p className={`${textClass} text-[var(--m-body)]`}>
             Respostas objetivas e transparentes para as principais perguntas de
             quem quer ingressar na mentoria, mas ainda possui alguma dúvida.
           </p>
+          <div className="flex w-full flex-col items-start gap-1.5 rounded-[20px] bg-[var(--m-subtle)] p-5">
+            <p className="text-base leading-relaxed text-[var(--m-body)]">
+              Ainda ficou com alguma dúvida sobre a mentoria? Fale com nosso time
+              de atendimento.
+            </p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center gap-2.5 text-base font-bold leading-snug underline decoration-[var(--m-lime)] decoration-[3px] underline-offset-[6px] hover:decoration-[var(--m-dark)]"
+            >
+              <MessageCircle aria-hidden="true" className="h-5 w-5 shrink-0" />
+              Conversar via WhatsApp com a Equipe de Atendimento
+            </a>
+          </div>
         </div>
 
-        {/* FAQ Accordion List */}
-        <div className="space-y-3">
-          {faqs.map((item, i) => {
+        <div className="border-t-2 border-[var(--m-dark)]">
+          {getFaqs(status).map((item, i) => {
             const isOpen = openIndex === i;
             return (
-              <div
-                key={i}
-                className={`bg-white border rounded-lg transition-all ${isOpen ? "border-[var(--m-bull)]" : "border-[var(--m-border)]"}`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4"
-                  aria-expanded={isOpen}
-                >
-                  <span className="font-[family-name:var(--m-font-display)] text-base sm:text-lg font-bold text-[var(--m-dark)]">
+              <div key={item.q} className="border-b border-[var(--m-border)]">
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    className="flex w-full cursor-pointer items-center justify-between gap-5 py-4 text-left text-base font-bold leading-snug lg:text-[17px]"
+                  >
                     {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`text-[var(--m-caption)] w-5 h-5 flex-shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-                <div className={`faq-content ${isOpen ? "is-open" : ""}`}>
-                  <div className="px-5 pb-5 text-[var(--m-body)] text-sm leading-relaxed border-t border-[var(--m-border)] pt-4">
-                    {item.a}
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        isOpen ? "bg-[var(--m-lime)]" : "bg-[var(--m-subtle)]"
+                      }`}
+                    >
+                      <Plus
+                        aria-hidden="true"
+                        className={`h-[18px] w-[18px] transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                      />
+                    </span>
+                  </button>
+                </h3>
+                <div id={`faq-${i}`} className={`faq-content ${isOpen ? "is-open" : ""}`}>
+                  <div>
+                    <p className="text-pretty pb-6 pr-6 text-base leading-[1.62] text-[var(--m-body)] sm:pr-14">{item.a}</p>
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Help Banner */}
-        <div className="mt-10 text-center p-6 bg-white border border-[var(--m-border)] rounded-lg">
-          <p className="text-base text-[var(--m-body)]">
-            Ainda ficou com alguma dúvida sobre a mentoria? Fale com nosso time de
-            atendimento.
-          </p>
-          <a
-            className="inline-flex items-center gap-2 mt-2 font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wider font-bold text-[var(--m-bull)] hover:underline"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="w-[18px] h-[18px]" />
-            <span>Conversar via WhatsApp com a Equipe de Atendimento</span>
-          </a>
         </div>
       </div>
     </section>

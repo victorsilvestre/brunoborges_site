@@ -2,87 +2,73 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Check, Play } from "lucide-react";
+import { container, Eyebrow, sectionPadding, textClass } from "../../components/ui";
+
+const topics = ["Boas-vindas à nova turma", "A trajetória do Bruno no mercado", "O que esperar da Mentoria TDS"];
 
 export function WelcomeVideo() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="w-full bg-[var(--m-surface)] border-b border-[var(--m-border)] py-14 lg:py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-[var(--m-border)] rounded-xl p-6 sm:p-8 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Video Player */}
-            <div className="lg:col-span-7">
-              <div className="relative h-64 sm:h-80 bg-slate-900 rounded-lg overflow-hidden border border-[var(--m-border)] shadow group">
-                {playing ? (
-                  <iframe
-                    className="w-full h-full"
-                    src="https://www.youtube.com/embed/ZzGee37vf-s?autoplay=1"
-                    title="Mensagem do Mentor: Instruções Iniciais"
-                    allow="accelerate-compute; autoplay; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPlaying(true)}
-                    className="relative w-full h-full cursor-pointer"
-                    aria-label="Assistir vídeo de boas-vindas"
-                  >
-                    <Image
-                      src="/images/bruno/bruno_meio-corpo_camiseta-preta_neutro.png"
-                      alt="Bruno Borges dando as boas-vindas aos novos alunos da mentoria"
-                      fill
-                      className="object-contain object-[85%_top] scale-90 opacity-90 group-hover:scale-95 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                      <div className="w-16 h-16 rounded-full bg-[var(--m-bull)] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                        <Play className="w-8 h-8 fill-white" />
-                      </div>
-                    </div>
-                    <div className="absolute bottom-3 left-3 right-3 bg-[var(--m-dark)]/90 backdrop-blur-sm px-3 py-2 rounded text-white flex items-center justify-between text-xs font-[family-name:var(--m-font-mono)]">
-                      <span className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[var(--m-bull)]" />
-                        <span>BOAS-VINDAS À MENTORIA TDS</span>
-                      </span>
-                      <span className="text-[var(--m-bull-light)]">21:38</span>
-                    </div>
-                  </button>
-                )}
-              </div>
-            </div>
+    <section className="bg-[var(--m-subtle)]">
+      <div className={`${container} ${sectionPadding} grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]`}>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[var(--m-dark)] sm:aspect-video">
+          {playing ? (
+            <iframe
+              className="h-full w-full"
+              src="https://www.youtube.com/embed/ZzGee37vf-s?autoplay=1"
+              title="Mensagem do Mentor: Instruções Iniciais"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              className="group relative h-full w-full cursor-pointer"
+              aria-label="Assistir vídeo de boas-vindas"
+            >
+              <span aria-hidden="true" className="absolute inset-y-0 right-0 w-[56%] bg-[var(--m-lime)]" />
+              <Image
+                src="/images/mentoria/bruno-boas-vindas.webp"
+                alt="Bruno Borges dando as boas-vindas aos novos alunos da mentoria"
+                width={675}
+                height={1400}
+                sizes="(min-width: 1024px) 340px, 50vw"
+                className="absolute right-[7%] top-[7%] w-[42%]"
+              />
+              <span className="absolute left-[7%] top-1/2 flex h-16 w-16 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--m-lime)] text-[var(--m-dark)] transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
+                <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-current" />
+              </span>
+              <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[16px] bg-white px-4 py-3 text-left text-[15px] font-bold sm:inset-x-5 sm:bottom-5 sm:px-5">
+                Boas-vindas à Mentoria TDS
+                <span className="tabular-nums">21:38</span>
+              </span>
+            </button>
+          )}
+        </div>
 
-            {/* Copy */}
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-1.5 font-[family-name:var(--m-font-mono)] text-xs text-[var(--m-bull)] font-bold uppercase mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-                <span>Uma mensagem do Bruno Borges</span>
-              </div>
-              <h3 className="font-[family-name:var(--m-font-display)] text-2xl sm:text-3xl font-bold text-[var(--m-dark)] mb-3">
-                Conheça um pouco mais sobre o Bruno e a Mentoria TDS
-              </h3>
-              <p className="text-sm text-[var(--m-body)] leading-relaxed mb-4">
-                Neste vídeo, Bruno dá as boas-vindas à nova turma, conta um
-                pouco da trajetória que o trouxe até aqui e compartilha o que
-                você pode esperar da Mentoria e do Método TDS.
-              </p>
-              <div className="p-3 bg-[var(--m-subtle)] rounded border border-[var(--m-border)] text-xs font-[family-name:var(--m-font-mono)] text-[var(--m-dark)] space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--m-bull)]">✓</span>
-                  <span>Boas-vindas à nova turma</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--m-bull)]">✓</span>
-                  <span>A trajetória do Bruno no mercado</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[var(--m-bull)]">✓</span>
-                  <span>O que esperar da Mentoria TDS</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="flex flex-col items-start gap-4">
+          <Eyebrow>Uma mensagem do Bruno Borges</Eyebrow>
+          <h3 className="text-balance text-[clamp(1.5rem,2.5vw,2.125rem)] font-bold leading-[1.14] tracking-[-0.025em]">
+            Conheça um pouco mais sobre o Bruno e a Mentoria TDS
+          </h3>
+          <p className={`${textClass} text-[var(--m-body)]`}>
+            Neste vídeo, Bruno dá as boas-vindas à nova turma, conta um pouco da
+            trajetória que o trouxe até aqui e compartilha o que você pode
+            esperar da Mentoria e do Método TDS.
+          </p>
+          <ul className="flex flex-col gap-2.5 text-base font-semibold">
+            {topics.map((topic) => (
+              <li key={topic} className="flex items-center gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime)]">
+                  <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
+                </span>
+                {topic}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

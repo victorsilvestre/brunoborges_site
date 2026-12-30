@@ -1,5 +1,6 @@
 "use client";
 
+import { MARATONA } from "@/site.config";
 import Image from "next/image";
 
 export function Hero() {
@@ -37,7 +38,7 @@ export function Hero() {
                                     com{"\u00A0"}o{"\u00A0"}Bruno.
                                 </h1>
                                 <p className="text-sm font-display-stitch font-bold uppercase tracking-wider text-[var(--primary-dark)]">
-                                    De 5 a 8 de janeiro • às 20h • online e gratuito
+                                    De {MARATONA.periodo} • às {MARATONA.horario} • online e gratuito
                                 </p>
                                 <p className="text-lg text-[var(--text-muted)] leading-snug">
                                     4 aulas ao vivo para você aprender a interpretar o gráfico, entender o contexto e operar com mais clareza. Faça a sua inscrição e receba também o Resumão e um tira-dúvidas exclusivo com o Bruno.
