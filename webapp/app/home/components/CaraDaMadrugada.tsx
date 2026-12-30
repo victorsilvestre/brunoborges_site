@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Clock, Zap, Target, TrendingUp } from "lucide-react";
+import { Zap, Target, TrendingUp } from "lucide-react";
 import { FadeIn } from "../../components/FadeIn";
 
 export function CaraDaMadrugada() {
@@ -77,7 +76,7 @@ export function CaraDaMadrugada() {
                   porque era o horário ideal — longe disso.
                   <br />
                   <br />
-                  Abri mão de muitas coisas para conseguir "ter" esse tempo.
+                  Abri mão de muitas coisas para conseguir &quot;ter&quot; esse tempo.
                   Simplesmente porque era o único momento possível, sem impactar
                   o meu trabalho ou a minha família. Hoje, vejo que foram esses
                   estudos que construíram a minha base no mercado.
@@ -118,7 +117,7 @@ export function CaraDaMadrugada() {
                       Day Trade não é sobre operar mais. É sobre operar no
                       momento certo. Se você não consegue explicar o contexto da
                       entrada, você não deveria estar nela. Antes de clicar,
-                      responda: "O que o mercado está tentando me mostrar aqui?"
+                      responda: &quot;O que o mercado está tentando me mostrar aqui?&quot;
                     </p>
                   </div>
                 </div>

@@ -4,8 +4,6 @@ import { ReactNode } from "react";
 
 export function FadeIn({
     children,
-    delay = 0,
-    direction = "up",
     className = ""
 }: {
     children: ReactNode;

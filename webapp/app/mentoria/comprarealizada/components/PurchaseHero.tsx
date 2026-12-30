@@ -3,7 +3,6 @@ import {
   Mail,
   Users,
   CalendarCheck,
-  ShieldCheck,
   ArrowRight,
 } from "lucide-react";
 

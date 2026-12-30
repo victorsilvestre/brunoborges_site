@@ -2,23 +2,16 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { ArrowLeft, Lock } from "lucide-react";
 import { LeadCaptureForm } from "../../components/LeadCaptureForm";
 
 export function ClosedRegistrations() {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
     return (
         <div className="min-h-screen h-screen flex flex-col items-center justify-center relative overflow-hidden bg-[var(--m-surface)] grid-lines py-4 sm:py-6">
             {/* Logo */}
             <div
                 className="relative sm:absolute sm:top-6 sm:left-1/2 sm:-translate-x-1/2 mb-2 sm:mb-0 shrink-0"
-                style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.6s ease" }}
+                style={{ animation: "enter-fade 0.6s ease both" }}
             >
                 <Link href="/">
                     <Image
@@ -35,11 +28,7 @@ export function ClosedRegistrations() {
             {/* Main content */}
             <div
                 className="relative z-10 flex flex-col items-center text-center px-4 sm:px-6 max-w-2xl min-h-0 overflow-y-auto sm:overflow-visible"
-                style={{
-                    opacity: mounted ? 1 : 0,
-                    transform: mounted ? "translateY(0)" : "translateY(24px)",
-                    transition: "opacity 0.7s ease, transform 0.7s ease",
-                }}
+                style={{ animation: "enter-fade-up 0.7s ease both" }}
             >
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-2 bg-[var(--m-bear-bg)] border border-[var(--m-bear-border)] rounded-full text-[var(--m-bear)] font-[family-name:var(--m-font-mono)] text-[10px] sm:text-xs font-bold uppercase mb-3 sm:mb-8 shadow-sm shrink-0">
                     <Lock className="w-3 h-3 sm:w-4 sm:h-4" />

@@ -259,7 +259,7 @@ export default function SalaEducacionalPage() {
             <div className="pain-copy">
               <h2>
                 Você não trava por falta de conhecimento.{" "}
-                <em>Você trava na Hora "H" por falta de prática ao vivo.</em>
+                <em>Você trava na Hora &quot;H&quot; por falta de prática ao vivo.</em>
               </h2>
               <p>
                 Você fez a Mentoria. Conhece o Método. Mas há algo que nenhuma

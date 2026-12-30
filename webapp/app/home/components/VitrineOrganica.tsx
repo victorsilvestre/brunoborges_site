@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Youtube, Instagram, Play, ExternalLink } from "lucide-react";
+import { Play, ExternalLink } from "lucide-react";
+import { Youtube, Instagram } from "../../components/BrandIcons";
 import { FadeIn } from "../../components/FadeIn";
 
 const youtubeVideos = [
@@ -128,10 +130,12 @@ export function VitrineOrganica() {
                                         className="block"
                                     >
                                         <div className="relative aspect-video rounded-xl overflow-hidden mb-4 bg-[var(--dark-surface)] border border-[var(--white-10)]">
-                                            <img
-                                                src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                                            <Image
+                                                src={`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`}
                                                 alt={video.title}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 33vw"
+                                                className="object-cover group-hover:scale-110 transition-transform duration-500"
                                             />
 
                                             {/* Play Button Overlay */}
@@ -191,10 +195,12 @@ export function VitrineOrganica() {
                                         className="block"
                                     >
                                         <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[var(--white-10)]">
-                                            <img
+                                            <Image
                                                 src={post.image}
                                                 alt={post.caption}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 33vw"
+                                                className="object-cover group-hover:scale-110 transition-transform duration-500"
                                             />
                                             <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/80 text-white text-xs font-bold uppercase">
                                                 {post.tag}

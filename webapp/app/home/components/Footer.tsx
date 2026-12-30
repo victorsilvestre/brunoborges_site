@@ -1,6 +1,7 @@
 "use client";
 
-import { Youtube, Instagram, Send } from "lucide-react";
+import { Send } from "lucide-react";
+import { Youtube, Instagram } from "../../components/BrandIcons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";

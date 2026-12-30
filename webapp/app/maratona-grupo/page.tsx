@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
 import "../maratona/stitch.css";
 
 const DEEP_LINK = 'tg://join?invite=oMu6AtOYsBYyMzAx';
@@ -16,14 +17,15 @@ function detectDevice(ua: string) {
     return { isIOS, isAndroid, isDesktop: !isIOS && !isAndroid };
 }
 
+// O user agent não muda durante a visita, então não há o que assinar.
+const subscribeNoop = () => () => {};
+
 export default function MaratonaGrupoPage() {
     const [showFallback, setShowFallback] = useState(false);
-    const [device, setDevice] = useState<{ isIOS: boolean; isAndroid: boolean; isDesktop: boolean } | null>(null);
+    const userAgent = useSyncExternalStore(subscribeNoop, () => navigator.userAgent, () => null);
+    const device = userAgent === null ? null : detectDevice(userAgent);
 
     useEffect(() => {
-        const detected = detectDevice(navigator.userAgent);
-        setDevice(detected);
-
         const deepLinkTimer = setTimeout(() => {
             window.location.href = DEEP_LINK;
         }, DEEP_LINK_DELAY_MS);
@@ -52,10 +54,13 @@ export default function MaratonaGrupoPage() {
                 {/* Foto do Bruno, ancorada num painel com fundo sólido */}
                 <div className="relative w-full rounded-xl overflow-hidden border border-[var(--surface-bright)] shadow-md">
                     <div className="relative w-full h-[240px] bg-gradient-to-b from-[var(--surface-container)] to-[var(--primary)]/15">
-                        <img
+                        <Image
                             src="/images/bruno/img_bruno-corpo_transparente-tratada.png"
                             alt="Bruno Borges"
-                            className="absolute inset-0 w-full h-full object-contain object-bottom select-none"
+                            fill
+                            priority
+                            sizes="(max-width: 384px) 100vw, 384px"
+                            className="object-contain object-bottom select-none"
                         />
                     </div>
                 </div>

@@ -1,6 +1,6 @@
 fetch('https://traderdesucesso.net.br/')
     .then(r => r.text())
-    .then(html => {
+    .then(async html => {
         const urls = [...html.matchAll(/src="([^"]+)"/g)].map(m => m[1]);
         const imgs = urls.filter(u => u.includes('.png') || u.includes('.jpg') || u.includes('.webp') || u.includes('.jpeg') || u.includes('.gif'));
         const yts = urls.filter(u => u.includes('youtube'));
@@ -15,6 +15,6 @@ fetch('https://traderdesucesso.net.br/')
             youtube: [...new Set([...yts, ...ytLinks])]
         };
 
-        require('fs').writeFileSync('assets.json', JSON.stringify(result, null, 2));
+        (await import('node:fs')).writeFileSync('assets.json', JSON.stringify(result, null, 2));
         console.log("Done. Check assets.json.");
     }).catch(e => console.error(e));

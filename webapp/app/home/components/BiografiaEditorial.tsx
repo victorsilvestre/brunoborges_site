@@ -38,8 +38,8 @@ export function BiografiaEditorial() {
                                     a alcançar lucratividade real.
                                 </p>
                                 <p className="text-lg text-[var(--white-40)] leading-relaxed">
-                                    Criador de padrões autorais como o "Preguiçoso", "Teimoso"
-                                    e "Leônidas" — contando com mais de 10 setups testados e validados por
+                                    Criador de padrões autorais como o &quot;Preguiçoso&quot;, &quot;Teimoso&quot;
+                                    e &quot;Leônidas&quot; — contando com mais de 10 setups testados e validados por
                                     milhares de alunos todos os dias. Você pode ser um deles.
                                 </p>
                             </div>
@@ -48,8 +48,8 @@ export function BiografiaEditorial() {
                         <FadeIn delay={0.45}>
                             <blockquote className="border-l-2 border-[var(--gold-premium)] pl-5">
                                 <p className="text-[var(--white-60)] italic text-sm leading-relaxed">
-                                    "Meu objetivo é formar traders que entendam verdadeiramente o mercado financeiro. 
-                                    Que saibem analisar e entender o movimento do gráfico, ao invés de seguirem indicadores "milagrosos"."
+                                    &quot;Meu objetivo é formar traders que entendam verdadeiramente o mercado financeiro. 
+                                    Que saibem analisar e entender o movimento do gráfico, ao invés de seguirem indicadores &quot;milagrosos&quot;.&quot;
                                 </p>
                             </blockquote>
                         </FadeIn>

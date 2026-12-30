@@ -2,16 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
@@ -36,10 +29,7 @@ export default function NotFound() {
       {/* Logo */}
       <div
         className="absolute top-6 left-1/2 -translate-x-1/2"
-        style={{
-          opacity: mounted ? 1 : 0,
-          transition: "opacity 0.6s ease",
-        }}
+        style={{ animation: "enter-fade 0.6s ease both" }}
       >
         <Link href="/">
           <Image
@@ -56,11 +46,7 @@ export default function NotFound() {
       {/* Main content */}
       <div
         className="relative z-10 flex flex-col items-center text-center px-6"
-        style={{
-          opacity: mounted ? 1 : 0,
-          transform: mounted ? "translateY(0)" : "translateY(24px)",
-          transition: "opacity 0.7s ease, transform 0.7s ease",
-        }}
+        style={{ animation: "enter-fade-up 0.7s ease both" }}
       >
         {/* 404 */}
         <div className="relative mb-2 select-none">
