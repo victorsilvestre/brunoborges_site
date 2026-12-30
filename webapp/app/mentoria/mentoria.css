@@ -20,9 +20,7 @@
   --m-line-dark: #44524A;
 
   /* Selo de inscrições encerradas */
-  --m-bear: #DC2626;
-  --m-bear-bg: #FEF2F2;
-  --m-bear-border: #FECACA;
+  --m-bear: #C81E1E;
 
   /* Formulário da lista de espera (LeadCaptureForm) nas cores da página */
   --green-pure: var(--m-lime);
@@ -130,6 +128,14 @@ html:has(.mentoria-page dialog[open]) {
 .mentoria-page form button[type="submit"] {
   color: var(--m-dark);
 }
+/* Mensagem de sucesso: o verde-limão não tem contraste para texto. */
+.mentoria-page form p[class*="text-[var(--green-pure)]"] {
+  color: var(--m-dark);
+}
+/* Os campos já mudam de borda ao receber o foco. */
+.mentoria-page form input:focus-visible {
+  outline: none;
+}
 
 .mentoria-page .check-box {
   appearance: none;
@@ -140,13 +146,6 @@ html:has(.mentoria-page dialog[open]) {
 .mentoria-page .check-box:checked {
   background-color: var(--m-lime);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2520' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");
-}
-
-.mentoria-page .grid-lines {
-  background-size: 24px 24px;
-  background-image:
-    linear-gradient(to right, var(--m-muted) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--m-muted) 1px, transparent 1px);
 }
 
 /* Abre até a altura do conteúdo, sem limite fixo. */

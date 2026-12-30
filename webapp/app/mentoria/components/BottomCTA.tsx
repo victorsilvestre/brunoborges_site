@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
+import { LISTA_ESPERA_ID, type InscricoesStatus } from "../config";
+import { STATUS_CONTENT } from "./statusContent";
 import { buttonClass, container, titleClass } from "./ui";
 
-/** Único botão que leva à oferta: quem chegou ao fim da página volta para o bloco de inscrição. */
-export function BottomCTA() {
+/** Com a compra liberada, o botão volta para a oferta. Sem ela, abre a lista de espera. */
+export function BottomCTA({ status }: { status: InscricoesStatus }) {
   return (
     <section className="on-dark bg-[var(--m-dark)] text-white">
       <div className={`${container} flex flex-col items-center gap-5 pb-10 pt-14 text-center lg:pt-20`}>
@@ -14,13 +16,17 @@ export function BottomCTA() {
         <p className="text-base text-[var(--m-on-dark)]">
           Mentoria Trader de Sucesso • Vagas limitadas por ordem de matrícula.
         </p>
-        <a
-          href="#inscricao"
-          className={`group mt-1 ${buttonClass()}`}
-        >
-          Garantir Minha Vaga
-          <ArrowUp aria-hidden="true" className="h-[18px] w-[18px] transition-transform group-hover:-translate-y-0.5" />
-        </a>
+        {STATUS_CONTENT[status].waitlist ? (
+          <a href={`#${LISTA_ESPERA_ID}`} className={`mt-1 ${buttonClass()}`}>
+            Entrar na lista de espera
+            <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
+          </a>
+        ) : (
+          <a href="#inscricao" className={`group mt-1 ${buttonClass()}`}>
+            Garantir Minha Vaga
+            <ArrowUp aria-hidden="true" className="h-[18px] w-[18px] transition-transform group-hover:-translate-y-0.5" />
+          </a>
+        )}
         <Image
           src="/images/logo/logo-reduzida-horizontal-verde-fundo-escuro.svg"
           alt="Trader Bruno Borges"

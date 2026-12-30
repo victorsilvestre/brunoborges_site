@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { MessageCircle, Plus } from "lucide-react";
 import { SESSAO } from "../../salaeducacional/config";
-import { TURMA } from "../config";
+import type { InscricoesStatus } from "../config";
+import { STATUS_CONTENT } from "./statusContent";
 import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
 
 const WHATSAPP_URL =
@@ -12,7 +13,7 @@ const WHATSAPP_URL =
     "Olá! Queria mais informações sobre a Mentoria Trader de Sucesso.",
   );
 
-const faqs = [
+const getFaqs = (status: InscricoesStatus) => [
   {
     q: "1. Sou iniciante e nunca operei ao vivo. Consigo acompanhar?",
     a: "Sim. A mentoria foi estruturada em uma lógica progressiva que começa pelos fundamentos absolutos da leitura candle a candle e movimentação do preço, muito antes de falar em estratégia. Você não precisa saber nada de Day Trade para começar — só precisar querer aprender do jeito certo. E se já opera há um tempo mas ainda não tem consistência, a mentoria também serve para organizar o que você já sabe dentro de um método só.",
@@ -39,7 +40,7 @@ const faqs = [
   },
   {
     q: "7. Quanto custa e quais são as formas de pagamento?",
-    a: "O valor cheio é R$ 4.199,00, mas a turma atual tem condição promocional: R$ 1.200,00 à vista no PIX ou Boleto, ou 12x de R$ 124,11 no cartão de crédito (com possibilidade de usar dois cartões para facilitar a aprovação). É o mesmo acesso completo, incluindo os bônus, independente da forma de pagamento escolhida.",
+    a: STATUS_CONTENT[status].faqPrice,
   },
   {
     q: "8. Preciso ter uma quantia grande de capital para começar a aplicar o método?",
@@ -51,11 +52,11 @@ const faqs = [
   },
   {
     q: "10. As vagas para essa turma são mesmo limitadas?",
-    a: `São limitadas de verdade, porque o suporte é dado pessoalmente pelo Bruno — não é um curso gravado escalado para milhares de pessoas ao mesmo tempo. As inscrições ficam abertas até ${TURMA.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.`,
+    a: STATUS_CONTENT[status].faqSeats,
   },
 ];
 
-export function FAQ() {
+export function FAQ({ status }: { status: InscricoesStatus }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -86,7 +87,7 @@ export function FAQ() {
         </div>
 
         <div className="border-t-2 border-[var(--m-dark)]">
-          {faqs.map((item, i) => {
+          {getFaqs(status).map((item, i) => {
             const isOpen = openIndex === i;
             return (
               <div key={item.q} className="border-b border-[var(--m-border)]">

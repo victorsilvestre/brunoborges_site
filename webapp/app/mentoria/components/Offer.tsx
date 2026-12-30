@@ -1,6 +1,7 @@
-import { ArrowRight, CalendarCheck, Check, Flag, Lock, ShieldCheck } from "lucide-react";
-import { HOTMART_URL, TURMA } from "../config";
-import { container, ExternalButton, Eyebrow, sectionPadding, textClass } from "./ui";
+import { ArrowRight, Bell, CalendarCheck, Check, Flag, Lock, ShieldCheck } from "lucide-react";
+import { HOTMART_URL, LISTA_ESPERA_ID, TURMA, type InscricoesStatus } from "../config";
+import { STATUS_CONTENT } from "./statusContent";
+import { buttonClass, container, ExternalButton, Eyebrow, sectionPadding, textClass } from "./ui";
 
 const included = [
   { bold: "60 dias de Mentoria TDS", rest: " com encontros práticos" },
@@ -26,18 +27,21 @@ const included = [
   },
 ];
 
-export function Offer() {
+export function Offer({ status }: { status: InscricoesStatus }) {
+  const { offerEyebrow, offerText, waitlist } = STATUS_CONTENT[status];
+
   return (
     <section id="inscricao" className="bg-[var(--m-lime)]">
+      {/* Com a compra liberada, o link da lista de espera cai na oferta. */}
+      {!waitlist && <span id={LISTA_ESPERA_ID} />}
       <div className={`${container} ${sectionPadding}`}>
         <div className="mx-auto mb-9 flex max-w-[44rem] flex-col items-center gap-4 text-center lg:mb-11">
-          <Eyebrow tone="dark">Vagas Limitadas</Eyebrow>
+          <Eyebrow tone="dark">{offerEyebrow}</Eyebrow>
           <h2 className="text-balance text-[clamp(1.875rem,3.8vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em]">
             Sua evolução no mercado pode começar aqui.
           </h2>
           <p className={`${textClass} max-w-[38rem]`}>
-            Garanta sua vaga na Mentoria Trader de Sucesso e tenha acesso a 60
-            dias de imersão direta com o Bruno Borges aprendendo o Método TDS.
+            {offerText}
           </p>
         </div>
 
@@ -73,31 +77,47 @@ export function Offer() {
             <p className="text-base text-[var(--m-on-dark)]">
               Ou à vista com desconto: <strong className="whitespace-nowrap font-bold text-white">R$ 1.200,00</strong>
             </p>
-            <ExternalButton href={HOTMART_URL} className="mt-1">
-              Garantir minha vaga
-              <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
-            </ExternalButton>
+            {waitlist ? (
+              <a href={`#${LISTA_ESPERA_ID}`} className={`mt-1 ${buttonClass()}`}>
+                Entrar na lista de espera
+                <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
+              </a>
+            ) : (
+              <ExternalButton href={HOTMART_URL} className="mt-1">
+                Garantir minha vaga
+                <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
+              </ExternalButton>
+            )}
             <div className="flex flex-col gap-1.5 text-sm text-[var(--m-on-dark)]">
               <p>Vagas limitadas para garantir o suporte direto</p>
-              <p className="flex items-start gap-2">
-                <Lock aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--m-lime)]" />
-                Pagamento seguro • Acesso instantâneo à plataforma
-              </p>
+              {waitlist ? (
+                <p className="flex items-start gap-2">
+                  <Bell aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--m-lime)]" />
+                  {waitlist.note}
+                </p>
+              ) : (
+                <p className="flex items-start gap-2">
+                  <Lock aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--m-lime)]" />
+                  Pagamento seguro • Acesso instantâneo à plataforma
+                </p>
+              )}
             </div>
-            <div className="mt-1 flex w-full flex-col gap-2 border-t border-[var(--m-line-dark)] pt-4 text-[15px]">
-              <p className="flex items-start gap-2.5">
-                <CalendarCheck aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
-                <span>
-                  <strong className="font-bold">Inscrições:</strong> {TURMA.inscricoes.abertura} até {TURMA.inscricoes.fim}
-                </span>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <Flag aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
-                <span>
-                  <strong className="font-bold">Início das aulas:</strong> {TURMA.inicioAulas.curto}
-                </span>
-              </p>
-            </div>
+            {status !== "encerrada" && (
+              <div className="mt-1 flex w-full flex-col gap-2 border-t border-[var(--m-line-dark)] pt-4 text-[15px]">
+                <p className="flex items-start gap-2.5">
+                  <CalendarCheck aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
+                  <span>
+                    <strong className="font-bold">Inscrições:</strong> {TURMA.inscricoes.abertura} até {TURMA.inscricoes.fim}
+                  </span>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Flag aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
+                  <span>
+                    <strong className="font-bold">Início das aulas:</strong> {TURMA.inicioAulas.curto}
+                  </span>
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="order-3 flex flex-col gap-4 bg-[var(--m-subtle)] p-6 sm:flex-row sm:gap-6 sm:p-9 lg:col-span-2">

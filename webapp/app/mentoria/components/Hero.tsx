@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
-import { TURMA } from "../config";
+import type { InscricoesStatus } from "../config";
+import { StatusBadge } from "./StatusBadge";
+import { STATUS_CONTENT } from "./statusContent";
 import { container, textClass } from "./ui";
 
 const stats = [
@@ -10,7 +12,7 @@ const stats = [
   { label: "Acesso", value: "Acesso vitalício" },
 ];
 
-export function Hero() {
+export function Hero({ status }: { status: InscricoesStatus }) {
   return (
     <>
       <section className={container}>
@@ -23,9 +25,7 @@ export function Hero() {
             className="h-11 w-auto"
           />
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--m-body)]">
-            <span className="rounded-full bg-[var(--m-lime)] px-3.5 py-1 font-semibold text-[var(--m-dark)]">
-              Inscrições Abertas
-            </span>
+            <StatusBadge status={status} />
             Mentoria Trader de Sucesso
           </p>
         </header>
@@ -49,9 +49,7 @@ export function Hero() {
                 Método 100% Validado
               </p>
               <p className="text-pretty text-base leading-relaxed text-[var(--m-body)]">
-                Próxima turma com vagas limitadas. Inscrições abertas até{" "}
-                <strong className="font-bold text-[var(--m-dark)]">{TURMA.inscricoes.fim}</strong>{" "}
-                ou enquanto houver vagas.
+                {STATUS_CONTENT[status].heroNotice}
               </p>
             </div>
           </div>
