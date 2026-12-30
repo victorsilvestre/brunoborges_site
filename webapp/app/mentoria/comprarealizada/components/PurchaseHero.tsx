@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { container, ExternalButton, Eyebrow, textClass } from "../../components/ui";
-import { TURMA } from "../../config";
+import { MENTORIA } from "@/site.config";
 import { MEMBERS_AREA_URL } from "../config";
 
 const highlights = [
   { label: "Acesso à Plataforma", value: "Disponibilizado" },
   { label: "Comunidade", value: "Grupo da turma liberado" },
-  { label: "Primeira aula", value: TURMA.inicioAulas.curto },
+  { label: "Primeira aula", value: MENTORIA.turma.inicioAulas.curto },
 ];
 
 const summary = [
-  { label: "Turma", value: TURMA.nome },
-  { label: "Início das aulas", value: TURMA.inicioAulas.comAno },
+  { label: "Turma", value: MENTORIA.turma.nome },
+  { label: "Início das aulas", value: MENTORIA.turma.inicioAulas.comAno },
   { label: "Pagamento", value: "Hotmart Pay (Aprovado)" },
   { label: "Garantia", value: "15 Dias" },
   { label: "Acesso às gravações", value: "Vitalício" },

@@ -4,19 +4,17 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Calendar, Zap, ArrowRight, Users } from "lucide-react";
 import { FadeIn } from "../../components/FadeIn";
+import { MARATONA } from "@/site.config";
 
-// Defina null se não houver próxima maratona agendada
-type ProximaMaratona = {
-    numero: string;
-    data: string;
-    diaSemana: string;
-    horario: string;
-    inscricaoUrl: string;
-};
-
-// Exemplo do formato: { numero: "17ª", data: "5, 6, 7 e 8/01", diaSemana: "Terça a Sexta",
-// horario: "20h00 (horário de Brasília)", inscricaoUrl: "/maratona" }
-const proximaMaratona = { numero: "17ª", data: "5, 6, 7 e 8/01", diaSemana: "Terça a Sexta", horario: "20h00 (horário de Brasília)", inscricaoUrl: "/maratona" } as ProximaMaratona | null;
+const proximaMaratona = MARATONA.noAr
+    ? {
+          numero: MARATONA.numero,
+          data: MARATONA.dias,
+          diaSemana: MARATONA.diasDaSemana,
+          horario: `${MARATONA.horario}00 (horário de Brasília)`,
+          inscricaoUrl: "/maratona",
+      }
+    : null;
 
 const stats = [
     { icon: Zap, label: "Entrada liberada", desc: "100% online e gratuita" },

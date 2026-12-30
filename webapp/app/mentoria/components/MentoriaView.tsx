@@ -1,4 +1,4 @@
-import type { InscricoesStatus } from "../config";
+import type { InscricoesStatus } from "@/site.config";
 import { Hero } from "./Hero";
 import { Diagnostic } from "./Diagnostic";
 import { LearningPillars } from "./LearningPillars";

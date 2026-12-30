@@ -1,5 +1,7 @@
 "use client";
 
+import { MARATONA } from "@/site.config";
+
 const faqs = [
     {
         question: "A Maratona é gratuita?",
@@ -15,11 +17,11 @@ const faqs = [
     },
     {
         question: "As aulas vão ser gravadas?",
-        answer: "Não. Nesta edição as aulas acontecem só ao vivo, por isso reserve os horários (de 5 a 8 de janeiro, às 20h). Depois da Maratona, todos os inscritos que estiverem no grupo recebem o Resumão, uma apostila com o conteúdo.",
+        answer: `Não. Nesta edição as aulas acontecem só ao vivo, por isso reserve os horários (de ${MARATONA.periodo}, às ${MARATONA.horario}). Depois da Maratona, todos os inscritos que estiverem no grupo recebem o Resumão, uma apostila com o conteúdo.`,
     },
     {
         question: "Como funciona o tira-dúvidas com o Bruno?",
-        answer: "Na segunda-feira, 11/01, logo após a Live de Sucesso (20h30), o Bruno abre uma sala no Zoom exclusiva para quem se inscreveu na Maratona. O link chega pelo grupo do Telegram, e você pode participar ativamente: tirar dúvidas, falar sobre o mercado e perguntar sobre o método.",
+        answer: `Na ${MARATONA.tiraDuvidas.dia.toLowerCase()}, ${MARATONA.tiraDuvidas.data}, logo após a Live de Sucesso (20h30), o Bruno abre uma sala no Zoom exclusiva para quem se inscreveu na Maratona. O link chega pelo grupo do Telegram, e você pode participar ativamente: tirar dúvidas, falar sobre o mercado e perguntar sobre o método.`,
     },
     {
         question: "Quando recebo o Resumão?",

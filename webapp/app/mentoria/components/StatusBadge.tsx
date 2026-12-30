@@ -1,4 +1,4 @@
-import type { InscricoesStatus } from "../config";
+import type { InscricoesStatus } from "@/site.config";
 import { STATUS_CONTENT } from "./statusContent";
 
 const looks: Record<InscricoesStatus, string> = {

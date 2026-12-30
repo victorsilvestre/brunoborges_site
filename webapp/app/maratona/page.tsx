@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { MARATONA } from '@/site.config';
 import { Hero } from "./components/Hero";
 import { Schedule } from "./components/Schedule";
 import { AboutEvent } from "./components/AboutEvent";
@@ -10,7 +11,7 @@ import "./stitch.css";
 
 export const metadata: Metadata = {
     title: 'Maratona TDS | Trader Bruno Borges',
-    description: 'Participe da 17ª Maratona TDS Trader de Sucesso, de 5 a 8 de janeiro. Evento 100% online e gratuito, com aulas ao vivo, o Resumão e um tira-dúvidas exclusivo com o Bruno.',
+    description: `Participe da ${MARATONA.numero} Maratona TDS Trader de Sucesso, de ${MARATONA.periodo}. Evento 100% online e gratuito, com aulas ao vivo, o Resumão e um tira-dúvidas exclusivo com o Bruno.`,
 };
 
 export default function MaratonaPage() {

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { LeadCaptureForm } from "../../components/LeadCaptureForm";
-import { LISTA_ESPERA_ID } from "../config";
+import { LISTA_ESPERA_ID } from "@/site.config";
 
 const HASH = `#${LISTA_ESPERA_ID}`;
 

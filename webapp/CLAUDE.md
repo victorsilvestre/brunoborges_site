@@ -9,3 +9,9 @@ Sempre que for implementar código de interface, utilize a skill SKILL_frontend-
 3. **Produção:** só depois da aprovação em HML, abrir PR de `HML` para `main`. A `main` publica em https://www.traderbrunoborges.com.br.
 
 Nunca enviar mudanças direto para a `main`. Os formulários em HML e localmente gravam nas listas reais da Brevo.
+
+## O que está no ar
+
+`site.config.ts` é o painel de controle: Maratona no ar ou não, situação das inscrições da Mentoria, datas das turmas e links que mudam a cada edição. Os redirecionamentos que dependem dele ficam em `next.config.ts`. Não criar chaves desse tipo dentro das páginas.
+
+Para ver a Mentoria em cada situação sem mudar a configuração: `/mentoria/previa/aberta`, `/mentoria/previa/encerrada` e `/mentoria/previa/proxima-turma` (404 no site real).

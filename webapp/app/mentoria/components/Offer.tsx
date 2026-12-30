@@ -1,5 +1,5 @@
 import { ArrowRight, Bell, CalendarCheck, Check, Flag, Lock, ShieldCheck } from "lucide-react";
-import { HOTMART_URL, LISTA_ESPERA_ID, TURMA, type InscricoesStatus } from "../config";
+import { MENTORIA, LISTA_ESPERA_ID, type InscricoesStatus } from "@/site.config";
 import { STATUS_CONTENT } from "./statusContent";
 import { buttonClass, container, ExternalButton, Eyebrow, sectionPadding, textClass } from "./ui";
 
@@ -83,7 +83,7 @@ export function Offer({ status }: { status: InscricoesStatus }) {
                 <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
               </a>
             ) : (
-              <ExternalButton href={HOTMART_URL} className="mt-1">
+              <ExternalButton href={MENTORIA.hotmartUrl} className="mt-1">
                 Garantir minha vaga
                 <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
               </ExternalButton>
@@ -107,13 +107,13 @@ export function Offer({ status }: { status: InscricoesStatus }) {
                 <p className="flex items-start gap-2.5">
                   <CalendarCheck aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
                   <span>
-                    <strong className="font-bold">Inscrições:</strong> {TURMA.inscricoes.abertura} até {TURMA.inscricoes.fim}
+                    <strong className="font-bold">Inscrições:</strong> {MENTORIA.turma.inscricoes.abertura} até {MENTORIA.turma.inscricoes.fim}
                   </span>
                 </p>
                 <p className="flex items-start gap-2.5">
                   <Flag aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--m-lime)]" />
                   <span>
-                    <strong className="font-bold">Início das aulas:</strong> {TURMA.inicioAulas.curto}
+                    <strong className="font-bold">Início das aulas:</strong> {MENTORIA.turma.inicioAulas.curto}
                   </span>
                 </p>
               </div>

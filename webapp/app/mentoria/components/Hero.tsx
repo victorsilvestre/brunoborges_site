@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
-import type { InscricoesStatus } from "../config";
+import type { InscricoesStatus } from "@/site.config";
 import { StatusBadge } from "./StatusBadge";
 import { STATUS_CONTENT } from "./statusContent";
 import { container, textClass } from "./ui";

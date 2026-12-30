@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MessageCircle, Plus } from "lucide-react";
 import { SESSAO } from "../../salaeducacional/config";
-import type { InscricoesStatus } from "../config";
+import type { InscricoesStatus } from "@/site.config";
 import { STATUS_CONTENT } from "./statusContent";
 import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
 

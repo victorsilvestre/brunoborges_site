@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TURMA, type InscricoesStatus } from "../config";
+import { MENTORIA, type InscricoesStatus } from "@/site.config";
 
 interface StatusContent {
   /** Etiqueta do topo e da oferta. */
@@ -30,7 +30,7 @@ export const STATUS_CONTENT: Record<InscricoesStatus, StatusContent> = {
     badge: "Inscrições Abertas",
     heroNotice: (
       <>
-        Próxima turma com vagas limitadas. Inscrições abertas até {strong(TURMA.inscricoes.fim)} ou enquanto houver
+        Próxima turma com vagas limitadas. Inscrições abertas até {strong(MENTORIA.turma.inscricoes.fim)} ou enquanto houver
         vagas.
       </>
     ),
@@ -38,24 +38,24 @@ export const STATUS_CONTENT: Record<InscricoesStatus, StatusContent> = {
     offerText:
       "Garanta sua vaga na Mentoria Trader de Sucesso e tenha acesso a 60 dias de imersão direta com o Bruno Borges aprendendo o Método TDS.",
     faqPrice: `O valor cheio é R$ 4.199,00, mas a turma atual tem condição promocional: ${prices}`,
-    faqSeats: `${seats} As inscrições ficam abertas até ${TURMA.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.`,
+    faqSeats: `${seats} As inscrições ficam abertas até ${MENTORIA.turma.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro. Depois disso, o acesso só reabre na próxima turma.`,
     waitlist: null,
   },
   "proxima-turma": {
-    badge: "Próxima Turma",
+    badge: "Próxima turma em breve",
     heroNotice: (
       <>
-        Próxima turma com vagas limitadas. As inscrições abrem em {strong(TURMA.inscricoes.abertura)}. Entre na lista
+        Próxima turma com vagas limitadas. As inscrições abrem em {strong(MENTORIA.turma.inscricoes.abertura)}. Entre na lista
         de espera e seja avisado assim que abrirem.
       </>
     ),
     offerEyebrow: "Próxima Turma",
     offerText: offerTextWaitlist,
     faqPrice: `O valor cheio é R$ 4.199,00, mas a próxima turma tem condição promocional: ${prices}`,
-    faqSeats: `${seats} As inscrições abrem em ${TURMA.inscricoes.aberturaComAno}, e ficam abertas até ${TURMA.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro.`,
+    faqSeats: `${seats} As inscrições abrem em ${MENTORIA.turma.inscricoes.aberturaComAno}, e ficam abertas até ${MENTORIA.turma.inscricoes.fimComAno}, ou até a turma fechar, o que acontecer primeiro.`,
     waitlist: {
       title: "Entre na lista de espera",
-      text: `As inscrições da próxima turma abrem em ${TURMA.inscricoes.abertura}. Deixe seus dados e seja avisado assim que abrirem.`,
+      text: `As inscrições da próxima turma abrem em ${MENTORIA.turma.inscricoes.abertura}. Deixe seus dados e seja avisado assim que abrirem.`,
       success: "Você entrou na lista! Vamos te avisar assim que as inscrições abrirem.",
       note: "Quem está na lista é avisado assim que as inscrições abrirem",
     },

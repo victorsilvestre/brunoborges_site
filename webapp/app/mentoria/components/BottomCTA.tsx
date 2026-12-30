@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUp } from "lucide-react";
-import { LISTA_ESPERA_ID, type InscricoesStatus } from "../config";
+import { LISTA_ESPERA_ID, type InscricoesStatus } from "@/site.config";
 import { STATUS_CONTENT } from "./statusContent";
 import { buttonClass, container, titleClass } from "./ui";
 

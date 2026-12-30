@@ -2,10 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import { MARATONA } from '@/site.config';
 import "../maratona/stitch.css";
 
-const DEEP_LINK = 'tg://join?invite=oMu6AtOYsBYyMzAx';
-const TELEGRAM_WEB = 'https://t.me/+oMu6AtOYsBYyMzAx';
+const DEEP_LINK = `tg://join?invite=${MARATONA.grupoTelegram}`;
+const TELEGRAM_WEB = `https://t.me/+${MARATONA.grupoTelegram}`;
 const APP_STORE = 'https://apps.apple.com/app/telegram-messenger/id686449807';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=org.telegram.messenger';
 const DEEP_LINK_DELAY_MS = 2000;

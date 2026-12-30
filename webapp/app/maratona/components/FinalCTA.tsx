@@ -1,5 +1,6 @@
 "use client";
 
+import { MARATONA } from "@/site.config";
 import { LeadCaptureForm } from "../../components/LeadCaptureForm";
 
 export function FinalCTA() {
@@ -23,7 +24,7 @@ export function FinalCTA() {
                     <div className="absolute bottom-0 left-0 w-8 h-8 bg-[var(--primary)]/20 border-r border-t border-[var(--surface-bright)]" />
                     <div className="relative z-10">
                         <LeadCaptureForm
-                            source="maratona-jan-2027"
+                            source={MARATONA.campanha}
                             redirectTo="/maratona-grupo"
                             buttonLabel="Garantir minha vaga"
                             variant="light"
