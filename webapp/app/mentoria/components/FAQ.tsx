@@ -48,7 +48,7 @@ const getFaqs = (status: InscricoesStatus) => [
   },
   {
     q: "9. E se eu entrar e perceber que a mentoria não é para mim?",
-    a: "Você tem uma garantia incondicional de 15 dias corridos. Assista às primeiras aulas, participe dos encontros ao vivo e conheça o ecossistema TDS por dentro. Se achar que não faz sentido para você, basta enviar um e-mail ou mensagem e devolvemos 100% do valor, sem burocracia e sem perguntas. O risco fica todo do nosso lado.",
+    a: "Você tem uma garantia incondicional de 15 dias corridos, contados a partir da compra. Assista às primeiras aulas, participe dos encontros ao vivo e conheça o ecossistema TDS por dentro. Se achar que não faz sentido para você, basta enviar um e-mail ou mensagem e devolvemos 100% do valor, sem burocracia e sem perguntas. O risco fica todo do nosso lado.",
   },
   {
     q: "10. As vagas para essa turma são mesmo limitadas?",

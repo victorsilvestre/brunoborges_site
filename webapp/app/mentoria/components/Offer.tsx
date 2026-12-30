@@ -1,7 +1,8 @@
 import { ArrowRight, Bell, CalendarCheck, Check, Flag, Lock, ShieldCheck } from "lucide-react";
 import { MENTORIA, LISTA_ESPERA_ID, type InscricoesStatus } from "@/site.config";
 import { STATUS_CONTENT } from "./statusContent";
-import { buttonClass, container, ExternalButton, Eyebrow, sectionPadding, textClass } from "./ui";
+import { BuyButton } from "./BuyButton";
+import { buttonClass, container, Eyebrow, sectionPadding, textClass } from "./ui";
 
 const included = [
   { bold: "60 dias de Mentoria TDS", rest: " com encontros práticos" },
@@ -83,10 +84,10 @@ export function Offer({ status }: { status: InscricoesStatus }) {
                 <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
               </a>
             ) : (
-              <ExternalButton href={MENTORIA.hotmartUrl} className="mt-1">
+              <BuyButton href={MENTORIA.hotmartUrl} className="mt-1">
                 Garantir minha vaga
                 <ArrowRight aria-hidden="true" className="h-[18px] w-[18px]" />
-              </ExternalButton>
+              </BuyButton>
             )}
             <div className="flex flex-col gap-1.5 text-sm text-[var(--m-on-dark)]">
               <p>Vagas limitadas para garantir o suporte direto</p>
@@ -130,9 +131,10 @@ export function Offer({ status }: { status: InscricoesStatus }) {
             <div className="flex flex-col gap-2">
               <h3 className="text-xl font-bold leading-[1.28] tracking-[-0.015em]">15 dias para conhecer a Mentoria por dentro.</h3>
               <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">
-                Se durante os primeiros 15 dias de mentoria você achar que o
-                conteúdo não é para você, que o método não faz sentido ou
-                simplesmente não quiser continuar, basta solicitar o reembolso.
+                Você tem 15 dias a partir da compra para assistir às primeiras
+                aulas e decidir. Se achar que o conteúdo não é para você, que o
+                método não faz sentido ou simplesmente não quiser continuar,
+                basta solicitar o reembolso.
                 Devolveremos 100% do seu investimento sem questionamentos e sem
                 burocracia. O risco é todo nosso.
               </p>
