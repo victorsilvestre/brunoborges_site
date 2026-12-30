@@ -116,7 +116,7 @@ export function Metodologia() {
                         <div className="flex flex-col justify-center bg-gradient-to-br from-[var(--green-bull)]/8 to-transparent border border-[var(--green-border)] rounded-3xl p-10">
                             <div className="mb-8">
                                 <span className="font-display font-black text-8xl text-[var(--green-bull)]/20 leading-none block">
-                                    "
+                                    &quot;
                                 </span>
                             </div>
                             <blockquote className="font-display font-bold text-2xl lg:text-3xl text-white leading-snug mb-8">
@@ -173,7 +173,7 @@ export function Metodologia() {
                             {/* Quote destaque */}
                             <div className="bg-[var(--green-bull)] rounded-2xl p-8 flex flex-col justify-center">
                                 <p className="font-display font-black text-xl lg:text-2xl text-white leading-snug mb-4">
-                                    "O preço se movimenta entre mínimas, máximas e 50%. Sempre."
+                                    &quot;O preço se movimenta entre mínimas, máximas e 50%. Sempre.&quot;
                                 </p>
                                 <span className="text-white/60 text-xs uppercase font-bold tracking-widest">Regra da Fibonacci</span>
                             </div>
@@ -249,7 +249,7 @@ export function Metodologia() {
                         {/* Right — quote */}
                         <div className="flex flex-col justify-center border border-[var(--green-bull)]/25 bg-[var(--green-bull)]/8 rounded-3xl p-10">
                             <blockquote className="font-display font-bold text-2xl lg:text-3xl text-white leading-snug mb-6">
-                                "Suportes e resistências são regiões onde é mais provável o preço parar e corrigir o movimento."
+                                &quot;Suportes e resistências são regiões onde é mais provável o preço parar e corrigir o movimento.&quot;
                             </blockquote>
                             <div className="h-px w-16 bg-[var(--green-bull)]/40 mb-6" />
                             <p className="text-[var(--white-40)] leading-relaxed text-sm">
@@ -281,11 +281,11 @@ export function Metodologia() {
 
                         <div className="bg-gradient-to-r from-[var(--green-bull)]/8 to-transparent border border-[var(--green-border)] rounded-2xl p-6 mb-8">
                             <p className="font-display font-bold text-lg lg:text-xl text-white">
-                                "O mercado é repetitivo…{" "}
+                                &quot;O mercado é repetitivo…{" "}
                                 <span className="text-[var(--green-bull)]">
                                     todo dia ele faz a mesma coisa!
                                 </span>
-                                "
+                                &quot;
                             </p>
                         </div>
 
@@ -439,7 +439,7 @@ export function Metodologia() {
                             {/* Quote destaque */}
                             <div className="bg-[var(--green-bull)] rounded-2xl p-8 flex flex-col justify-between">
                                 <div>
-                                    <span className="font-display font-black text-6xl text-white/20 leading-none block mb-2">"</span>
+                                    <span className="font-display font-black text-6xl text-white/20 leading-none block mb-2">&quot;</span>
                                     <p className="font-display font-black text-xl lg:text-2xl text-white leading-snug">
                                         O mesmo candle pode significar coisas completamente diferentes, dependendo do contexto.
                                     </p>
@@ -498,7 +498,7 @@ export function Metodologia() {
                             <div>
                                 <div className="h-px w-16 bg-[var(--green-bull)]/40 mb-6" />
                                 <blockquote className="font-display font-bold text-xl lg:text-2xl text-white leading-snug mb-4">
-                                    "O problema não é o mercado. É como você reage a ele."
+                                    &quot;O problema não é o mercado. É como você reage a ele.&quot;
                                 </blockquote>
                             </div>
                         </div>

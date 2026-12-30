@@ -30,6 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.traderbrunoborges.com.br"),
   title: "Trader Bruno Borges",
   description: "Transforme sua vida com o Método TDS",
   icons: {

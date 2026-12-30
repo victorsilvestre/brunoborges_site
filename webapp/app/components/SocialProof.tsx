@@ -75,7 +75,7 @@ export function SocialProof({
                                     className="font-display font-black text-6xl leading-none opacity-20 mb-6"
                                     style={{ color: t.color === "var(--white)" ? "var(--dark-pure)" : t.color }}
                                 >
-                                    "
+                                    &quot;
                                 </div>
 
                                 <div className="flex-1">

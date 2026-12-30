@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export function useIsMobile(breakpoint = 768): boolean {
-    const [isMobile, setIsMobile] = useState(false);
+    const query = `(max-width: ${breakpoint}px)`;
 
-    useEffect(() => {
-        const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
-        setIsMobile(mq.matches);
-        const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-        mq.addEventListener("change", handler);
-        return () => mq.removeEventListener("change", handler);
-    }, [breakpoint]);
+    const subscribe = useCallback((onChange: () => void) => {
+        const mq = window.matchMedia(query);
+        mq.addEventListener("change", onChange);
+        return () => mq.removeEventListener("change", onChange);
+    }, [query]);
 
-    return isMobile;
+    return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }

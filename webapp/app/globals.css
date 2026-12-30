@@ -683,3 +683,11 @@ body {
   text-transform: uppercase;
   color: var(--green-bull);
 }
+/* Entrada suave usada nas páginas de inscrições encerradas e 404 */
+@keyframes enter-fade {
+  from { opacity: 0; }
+}
+
+@keyframes enter-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Calendar, Zap, ArrowRight, Users } from "lucide-react";
 import { FadeIn } from "../../components/FadeIn";
@@ -119,11 +120,13 @@ export function Eventos() {
                     <FadeIn delay={0.2} direction="left">
                         <div className="relative">
                             {/* Imagem principal */}
-                            <div className="relative rounded-2xl overflow-hidden border border-[var(--white-10)]">
-                                <img
+                            <div className="relative h-[420px] lg:h-[500px] rounded-2xl overflow-hidden border border-[var(--white-10)]">
+                                <Image
                                     src="/images/chart-trading/image_chart-trading-2.jpg"
                                     alt="Gráfico de candlesticks — Maratona TDS"
-                                    className="w-full h-[420px] lg:h-[500px] object-cover"
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover"
                                 />
                                 {/* Tint verde da marca sobre a imagem */}
                                 <div className="absolute inset-0 bg-[var(--green-bull)]/10 mix-blend-screen" />

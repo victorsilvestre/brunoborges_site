@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server';
 // false = /maratona fica acessível (maratona no ar)
 const MARATONA_REDIRECT = false;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
     if (MARATONA_REDIRECT) {
         return NextResponse.redirect(new URL('/mentoria', request.url));
     }
