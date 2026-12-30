@@ -8,8 +8,6 @@ const stats = [
   { label: "Frequência", value: "3 aulas ao vivo/sem" },
   { label: "Carga", value: "+100h de conteúdo" },
   { label: "Acesso", value: "Acesso vitalício" },
-  { label: "Alunos Formados", value: "+1.400" },
-  { label: "Tempo de Mercado", value: "7+ anos" },
 ];
 
 export function Hero() {
@@ -41,8 +39,8 @@ export function Hero() {
             <p className={`${textClass} text-[var(--m-body)] lg:text-lg lg:leading-[1.62]`}>
               Uma mentoria ao vivo de Price Action para quem quer construir uma
               leitura própria do mercado, entender o comportamento do preço e
-              desenvolver um operacional com um método que já formou mais de
-              1.400 Traders De Sucesso.
+              desenvolver um operacional com o método de quem tem mais de 7&nbsp;anos
+              de mercado e já formou mais de 1.400 Traders De Sucesso.
             </p>
             <div className="flex w-full flex-col gap-3 border-t border-[var(--m-border)] pt-5">
               <p className="flex items-center gap-2.5 text-base font-semibold">
@@ -75,7 +73,7 @@ export function Hero() {
 
       <section className="bg-[var(--m-dark)] text-white">
         <dl
-          className={`${container} info-strip grid grid-cols-2 gap-x-10 gap-y-6 py-7 md:grid-cols-3 lg:flex lg:justify-between`}
+          className={`${container} info-strip grid grid-cols-2 gap-x-10 gap-y-5 py-7 md:flex md:justify-center lg:gap-x-20 lg:[--strip-gap:5rem]`}
         >
           {stats.map((stat) => (
             <div key={stat.label}>

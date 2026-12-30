@@ -59,14 +59,14 @@ html:has(.mentoria-page dialog[open]) {
   }
 }
 
-/* Traço curto entre os itens da faixa de informações, menos no primeiro de cada linha. */
+/* Traço curto no meio do espaço entre os itens da faixa de informações. */
 .mentoria-page .info-strip > div {
   position: relative;
 }
 .mentoria-page .info-strip > div::before {
   content: "";
   position: absolute;
-  left: -1.25rem;
+  left: calc(var(--strip-gap, 2.5rem) / -2);
   top: 50%;
   width: 2px;
   height: 1.5rem;
@@ -74,21 +74,20 @@ html:has(.mentoria-page dialog[open]) {
   background: var(--m-lime);
   transform: translateY(-50%);
 }
+.mentoria-page .info-strip > div:first-child::before {
+  display: none;
+}
+/* Sem traço no começo de cada linha: duas colunas (mentoria) ou itens empilhados (compra realizada). */
 @media (max-width: 47.99rem) {
-  .mentoria-page .info-strip.grid-cols-2 > div:nth-child(2n + 1)::before { display: none; }
+  .mentoria-page .info-strip.grid-cols-2 > div:nth-child(odd)::before {
+    display: none;
+  }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .mentoria-page .info-strip > div:nth-child(3n + 1)::before { display: none; }
-}
-@media (min-width: 64rem) {
-  .mentoria-page .info-strip > div:first-child::before { display: none; }
-}
-
-/* Faixa de três itens: empilhada no celular, sem traços; lado a lado a partir de 40rem. */
 @media (max-width: 39.99rem) {
-  .mentoria-page .info-strip:not(.grid-cols-2) > div::before { display: none; }
+  .mentoria-page .info-strip:not(.grid-cols-2) > div::before {
+    display: none;
+  }
 }
-.mentoria-page .info-strip:not(.grid-cols-2) > div:first-child::before { display: none; }
 
 /* globals.css tem .flex, .grid e .gap-* fora das camadas do Tailwind, que venceriam
    classes como md:grid e gap-x-16. Aqui voltam a valer as do Tailwind. */
