@@ -1,5 +1,22 @@
-import { Play } from "lucide-react";
-import { container, SectionHeader, sectionPadding, subtitleClass, textClass } from "./ui";
+import {
+  Activity,
+  ArrowLeftRight,
+  ChartPie,
+  Crosshair,
+  Gem,
+  Globe,
+  Percent,
+  Pointer,
+  Puzzle,
+  Ruler,
+  Shuffle,
+  Swords,
+  Timer,
+  TrendingUp,
+  Undo2,
+  Zap,
+} from "lucide-react";
+import { container, sectionPadding, subtitleClass, textClass, titleClass } from "./ui";
 
 const modules = [
   {
@@ -29,34 +46,42 @@ const modules = [
 ];
 
 const setups = [
-  "Scalps TDS",
-  "Scalps Certeiros",
-  "Operando Região de 50%",
-  "Operando Apenas M5",
-  "Operando Setups",
-  "Setup Cruzamento de Fibo",
-  "Setup Leônidas",
-  "Setup Responsivo",
-  "2 Toques no Ponto de Parada",
-  "Operando Negações",
-  "Estratégia 40 Pontos",
-  "Entrando e Saindo nos Alvos",
-  "Parcial nos Alvos",
-  "Alongando os Alvos",
-  "Operando Nasdaq",
-  "Operando Modo High End",
+  { icon: Zap, name: "Scalps TDS" },
+  { icon: Crosshair, name: "Scalps Certeiros" },
+  { icon: Percent, name: "Operando Região de 50%" },
+  { icon: Timer, name: "Operando Apenas M5" },
+  { icon: Puzzle, name: "Operando Setups" },
+  { icon: Shuffle, name: "Setup Cruzamento de Fibo" },
+  { icon: Swords, name: "Setup Leônidas" },
+  { icon: Activity, name: "Setup Responsivo" },
+  { icon: Pointer, name: "2 Toques no Ponto de Parada" },
+  { icon: Undo2, name: "Operando Negações" },
+  { icon: Ruler, name: "Estratégia 40 Pontos" },
+  { icon: ArrowLeftRight, name: "Entrando e Saindo nos Alvos" },
+  { icon: ChartPie, name: "Parcial nos Alvos" },
+  { icon: TrendingUp, name: "Alongando os Alvos" },
+  { icon: Globe, name: "Operando Nasdaq" },
+  { icon: Gem, name: "Operando Modo High End" },
 ];
 
 export function CurriculumContent() {
   return (
     <section id="conteudo" className={`${container} ${sectionPadding}`}>
-      <SectionHeader title="Da leitura do gráfico à construção do seu operacional.">
-        Ao longo da Mentoria, você passa por mais de 24 aulas extensas que
-        mostram como estudar, interpretar e aplicar o Método Trader De Sucesso na
-        prática. Primeiro, você aprende e domina os fundamentos. Depois, aprende
-        a conectar leitura, contexto, estratégias e gestão de risco para
-        desenvolver um operacional cada vez melhor.
-      </SectionHeader>
+      <div className="mb-10 flex flex-col gap-4 lg:mb-12 lg:items-center lg:text-center">
+        <h2 className={titleClass}>
+          Da leitura do gráfico à construção do seu operacional.{" "}
+          <span className="lg:block">
+            <span className="marker">Entenda o conteúdo da Mentoria TDS.</span>
+          </span>
+        </h2>
+        <p className={`${textClass} max-w-[54rem] text-[var(--m-body)]`}>
+          Ao longo da Mentoria, você passa por mais de 24 aulas extensas que
+          mostram como estudar, interpretar e aplicar o Método Trader De Sucesso
+          na prática. Primeiro, você aprende e domina os fundamentos. Depois,
+          aprende a conectar leitura, contexto, estratégias e gestão de risco
+          para desenvolver um operacional cada vez melhor.
+        </p>
+      </div>
 
       <div className="border-t-2 border-[var(--m-dark)] pt-8">
         <div className="flex max-w-[40rem] flex-col gap-2.5">
@@ -77,9 +102,8 @@ export function CurriculumContent() {
         </div>
       </div>
 
-      {/* As peças do operacional aparecem como uma lista de aulas. */}
-      <div className="mt-14 grid gap-x-20 gap-y-7 border-t-2 border-[var(--m-dark)] pt-8 lg:grid-cols-[0.72fr_1fr]">
-        <div className="sticky-column flex flex-col gap-2.5 [--column-half:6rem]">
+      <div className="mt-14 border-t-2 border-[var(--m-dark)] pt-8">
+        <div className="flex max-w-[40rem] flex-col gap-2.5">
           <h3 className={subtitleClass}>Depois, aprende a transformar leitura em decisão.</h3>
           <p className={`${textClass} text-[var(--m-body)]`}>
             Com essa base construída, você conecta as peças do operacional e
@@ -87,19 +111,19 @@ export function CurriculumContent() {
             mercado.
           </p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-5 sm:gap-x-10">
-          {setups.map((setup) => (
+        <ul className="mt-6 grid grid-cols-2 gap-x-5 sm:gap-x-12">
+          {setups.map(({ icon: Icon, name }) => (
             <li
-              key={setup}
-              className="flex items-center gap-2.5 border-b border-[var(--m-border)] py-3 text-[15px] font-semibold leading-snug sm:gap-3.5 sm:text-base"
+              key={name}
+              className="flex items-center gap-3 border-b border-[var(--m-border)] py-3 text-[15px] font-semibold leading-snug sm:gap-4 sm:text-[17px]"
             >
               <span
                 aria-hidden="true"
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime)] sm:h-7 sm:w-7"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime-soft)] sm:h-10 sm:w-10"
               >
-                <Play className="ml-px h-3 w-3 fill-current" />
+                <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
               </span>
-              {setup}
+              {name}
             </li>
           ))}
         </ul>
