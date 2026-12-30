@@ -1,50 +1,43 @@
-const diagnostics = [
+import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
+
+const problems = [
   {
-    tag: "",
-    roman: "I.",
+    num: "I.",
     title: "Você estuda, mas não consegue aplicar",
     body: "Consome conteúdo, conhece estratégias e acompanha o mercado, mas ainda encontra dificuldade para transformar conhecimento em execução.",
-    footer: "Acúmulo de Teoria",
+    tag: "Acúmulo de Teoria",
   },
   {
-    tag: "",
-    roman: "II.",
+    num: "II.",
     title: "Você não confia na própria leitura",
     body: "Entra em operações ainda com dúvida e percebe, muitas vezes tarde demais, que fez uma entrada errada.",
-    footer: "Insegurança Técnica",
+    tag: "Insegurança Técnica",
   },
   {
-    tag: "",
-    roman: "III.",
+    num: "III.",
     title: "Você depende da análise de terceiros",
     body: "Busca confirmação em grupos, redes sociais ou outros traders porque ainda não construiu segurança para tomar suas próprias decisões.",
-    footer: "Falsa Autonomia",
+    tag: "Falsa Autonomia",
   },
   {
-    tag: "",
-    roman: "IV.",
+    num: "IV.",
     title: "Você ganha, mas entrega tudo no final",
     body: "Tem bons dias ou boas operações, mas acaba entregando tudo que ganhou rapidamente e muitas vezes sem perceber.",
-    footer: "Falta de Consistência",
+    tag: "Falta de Consistência",
   },
 ];
 
 export function Diagnostic() {
   return (
-    <section className="w-full bg-[var(--m-subtle)] border-b border-[var(--m-border)] py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-[var(--m-border)] rounded text-[var(--m-bear)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bear)]" />O
-            Obstáculo Real
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl lg:text-5xl text-[var(--m-dark)] font-bold tracking-tight">
+    <section className={`${container} ${sectionPadding}`}>
+      <div className="grid gap-x-20 gap-y-12 lg:grid-cols-2">
+        <div className="flex flex-col gap-6 self-start lg:sticky lg:top-16">
+          <Eyebrow>O Obstáculo Real</Eyebrow>
+          <h2 className={titleClass}>
             Você não precisa de mais um setup.{" "}
-            <span className="text-[var(--m-bear)] border-b-2 border-[var(--m-bear)]/30">
-              Precisa aprender a ler o mercado.
-            </span>
+            <span className="marker">Precisa aprender a ler o mercado.</span>
           </h2>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
+          <p className={`${textClass} text-[var(--m-body)] lg:text-lg lg:leading-[1.65]`}>
             Muitos traders passam anos acumulando cursos, estratégias e
             indicadores, mas continuam inseguros quando precisam tomar uma
             decisão sozinhos diante do gráfico. O problema nem sempre está na
@@ -53,57 +46,29 @@ export function Diagnostic() {
           </p>
         </div>
 
-        {/* 4 Problem Diagnostic Boxes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {diagnostics.map((d) => (
-            <div
-              key={d.tag}
-              className="bg-white p-6 rounded-lg border border-[var(--m-border)] flex flex-col justify-between hover:border-[var(--m-bear)] transition-all group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-[family-name:var(--m-font-mono)] text-sm font-bold text-[var(--m-bear)] bg-[var(--m-bear-bg)] px-2 py-0.5 rounded border border-[var(--m-bear-border)]">
-                    {d.tag}
-                  </span>
-                  <span className="font-[family-name:var(--m-font-mono)] text-xs text-[var(--m-caption)]">
-                    {d.roman}
-                  </span>
-                </div>
-                <h3 className="font-[family-name:var(--m-font-display)] text-lg font-bold text-[var(--m-dark)] mb-2 group-hover:text-[var(--m-bear)] transition-colors">
-                  {d.title}
-                </h3>
-                <p className="text-sm text-[var(--m-body)] leading-relaxed">
-                  {d.body}
-                </p>
+        <ul className="divide-y divide-[var(--m-border)]">
+          {problems.map((problem) => (
+            <li key={problem.num} className="flex gap-5 py-8 first:pt-0 last:pb-0">
+              <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-[var(--m-dark)] text-lg font-bold text-[var(--m-lime)]">
+                {problem.num}
+              </span>
+              <div className="flex flex-col items-start gap-3">
+                <h3 className="text-balance text-[23px] font-bold leading-[1.25] tracking-[-0.015em]">{problem.title}</h3>
+                <p className={`${textClass} text-[var(--m-body)]`}>{problem.body}</p>
+                <span className="rounded-full bg-[var(--m-subtle)] px-3.5 py-1 text-[15px] font-semibold text-[var(--m-bull)]">
+                  {problem.tag}
+                </span>
               </div>
-              <div className="mt-6 pt-3 border-t border-[var(--m-border)] flex items-center gap-2 text-[var(--m-caption)] font-[family-name:var(--m-font-mono)] text-[11px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bear)]" />
-                <span>{d.footer}</span>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
-
-        {/* Synthesis Banner */}
-        <div className="mt-10 p-6 sm:p-8 bg-[var(--m-dark)] text-white rounded-lg border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6 shadow">
-          <div className="flex items-center gap-4">
-            <span className="text-[var(--m-bull)] text-2xl font-[family-name:var(--m-font-mono)]">
-              ⚡
-            </span>
-            <p className="font-[family-name:var(--m-font-display)] text-lg sm:text-xl text-slate-100 font-medium leading-snug sm:leading-relaxed mb-4 sm:mb-0">
-              A Mentoria Trader de Sucesso foi criada para transformar o
-              conhecimento do mercado em um processo de leitura, análise,
-              execução e evolução pessoal do trader.
-            </p>
-          </div>
-          <a
-            className="flex-shrink-0 px-6 py-3.5 bg-[var(--m-bull)] hover:bg-[var(--m-bull-light)] text-white font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wider font-bold rounded transition-all shadow"
-            href="#inscricao"
-          >
-            Garantir Minha Vaga
-          </a>
-        </div>
+        </ul>
       </div>
+
+      <p className="mt-14 text-pretty border-t-2 border-[var(--m-dark)] pt-9 text-[clamp(1.375rem,2.4vw,2rem)] font-semibold leading-[1.36] tracking-[-0.015em] lg:mt-20">
+        A Mentoria Trader de Sucesso foi criada para transformar o conhecimento
+        do mercado em um processo de leitura, análise, execução e evolução
+        pessoal do trader.
+      </p>
     </section>
   );
 }

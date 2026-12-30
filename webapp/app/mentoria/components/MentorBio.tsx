@@ -1,94 +1,73 @@
 import Image from "next/image";
+import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
+
+const metrics = [
+  { value: "7+ anos", label: "No Mercado Vivo" },
+  { value: "+1.400", label: "Alunos Formados" },
+  { value: "5 setups", label: "Autorais" },
+];
 
 export function MentorBio() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20">
-      {/* Mentor Image Frame */}
-      <div className="lg:col-span-5">
-        <div className="bg-white p-2.5 rounded-lg border border-[var(--m-border)] shadow-md">
-          <div className="h-[460px] overflow-hidden rounded bg-slate-100 relative">
+    <section id="mentor" className="bg-[var(--m-dark)] text-white">
+      <div className={`${container} ${sectionPadding} grid items-center gap-x-20 gap-y-12 lg:grid-cols-[0.92fr_1fr]`}>
+        <figure>
+          <div className="relative mb-4 mr-4">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] bg-[var(--m-lime)]" />
             <Image
               src="/images/mentoria/mentor-bio.png"
-              alt="Bruno Borges em mesa de trading minimalista com laptop exibindo gráficos de candlestick"
-              fill
-              className="object-cover transition-all duration-300 hover:scale-[1.02]"
+              alt="Bruno Borges sentado à mesa de trabalho"
+              width={1223}
+              height={1286}
+              sizes="(min-width: 1024px) 520px, 90vw"
+              className="relative aspect-[1/1.1] w-full rounded-[28px] object-cover"
             />
           </div>
-          <div className="p-3 bg-[var(--m-dark)] text-white mt-2 rounded flex items-center justify-between">
-            <div>
-              <div className="font-[family-name:var(--m-font-display)] text-base font-bold">
-                Bruno Borges
-              </div>
-              <div className="font-[family-name:var(--m-font-mono)] text-[10px] text-[var(--m-bull-light)] uppercase">
-                Especialista em Price Action • Criador do Método TDS
-              </div>
-            </div>
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--m-bull)]" />
+          <figcaption className="pt-5 text-base text-[var(--m-on-dark)]">
+            <span className="block text-2xl font-bold tracking-[-0.02em] text-white">Bruno Borges</span>
+            Especialista em Price Action • Criador do Método TDS
+          </figcaption>
+        </figure>
+
+        <div className="flex flex-col gap-5">
+          <Eyebrow>Seu Mentor</Eyebrow>
+          <h2 className={`${titleClass} lg:text-[2.875rem]`}>
+            Escolha seu mentor pelo que ele pode te ensinar. Não pelo resultado
+            que ele diz ter feito.
+          </h2>
+          <div className={`${textClass} flex flex-col gap-4 text-[var(--m-on-dark)] [&_strong]:font-semibold [&_strong]:text-white`}>
+            <p>
+              Com mais de 7 anos dedicados ao day trade e ao estudo da
+              movimentação do preço, Bruno Borges desenvolveu uma forma de operar
+              baseada em leitura e contexto de mercado, que facilitam a tomada de
+              decisão.
+            </p>
+            <p>
+              Criador de estratégias e setups autorais como{" "}
+              <strong>Preguiçoso, Teimoso, Leônidas, Responsivo</strong> e o{" "}
+              <strong>Cruzamento de Fibonacci</strong> —, Bruno já ensinou e
+              acompanhou mais de 1.400 alunos na construção de uma leitura mais
+              clara e independente do mercado.
+            </p>
+            <p>
+              Sem promessas fáceis, fórmulas prontas ou dependência de
+              indicadores. O foco está em entender o que o preço está mostrando e
+              desenvolver uma leitura capaz de auxiliar o trader em todas as
+              operações.
+            </p>
           </div>
+          <dl className="mt-3 grid grid-cols-3 gap-4 border-t border-[var(--m-line-dark)] pt-6">
+            {metrics.map((metric) => (
+              <div key={metric.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-[15px] leading-snug text-[var(--m-on-dark)]">{metric.label}</dt>
+                <dd className="text-[clamp(1.375rem,2.6vw,2.125rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--m-lime)]">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
-
-      {/* Mentor Text & Metrics */}
-      <div className="lg:col-span-7 flex flex-col gap-5">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[10px] font-bold uppercase w-fit">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-          Seu Mentor
-        </div>
-        <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl lg:text-5xl text-[var(--m-dark)] font-bold tracking-tight">
-          Escolha seu mentor pelo que ele pode te ensinar.{" "}
-          <span className="text-[var(--m-bull)] border-b-2 border-[var(--m-bull)]/40">
-            Não pelo resultado que ele diz ter feito.
-          </span>
-        </h2>
-        <div className="space-y-3 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
-          <p>
-            Com mais de 7 anos dedicados ao day trade e ao estudo da
-            movimentação do preço, Bruno Borges desenvolveu uma forma de operar
-            baseada em leitura e contexto de mercado, que facilitam a tomada de
-            decisão.
-          </p>
-          <p>
-            Criador de estratégias e setups autorais como{" "}
-            <strong>Preguiçoso, Teimoso, Leônidas, Responsivo</strong> e o{" "}
-            <strong>Cruzamento de Fibonacci</strong> —, Bruno já ensinou e
-            acompanhou mais de 1.400 alunos na construção de uma leitura mais
-            clara e independente do mercado.
-          </p>
-          <p>
-            Sem promessas fáceis, fórmulas prontas ou dependência de
-            indicadores. O foco está em entender o que o preço está mostrando e
-            desenvolver uma leitura capaz de auxiliar o trader em todas as operações.
-          </p>
-        </div>
-
-        {/* Metric Ticker Cards */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-3 pt-3 border-t border-[var(--m-border)]">
-          <div className="p-2 sm:p-4 bg-white border border-[var(--m-border)] rounded-lg">
-            <div className="font-[family-name:var(--m-font-display)] text-lg sm:text-3xl font-bold text-[var(--m-dark)] whitespace-nowrap">
-              7+ ANOS
-            </div>
-            <div className="font-[family-name:var(--m-font-mono)] text-[8px] sm:text-[10px] text-[var(--m-caption)] uppercase mt-0.5 sm:mt-1 leading-tight">
-              No Mercado Vivo
-            </div>
-          </div>
-          <div className="p-2 sm:p-4 bg-white border border-[var(--m-border)] rounded-lg">
-            <div className="font-[family-name:var(--m-font-display)] text-lg sm:text-3xl font-bold text-[var(--m-bull)] tabular-nums whitespace-nowrap">
-              +1.400
-            </div>
-            <div className="font-[family-name:var(--m-font-mono)] text-[8px] sm:text-[10px] text-[var(--m-caption)] uppercase mt-0.5 sm:mt-1 leading-tight">
-              Alunos Formados
-            </div>
-          </div>
-          <div className="p-2 sm:p-4 bg-white border border-[var(--m-border)] rounded-lg">
-            <div className="font-[family-name:var(--m-font-display)] text-lg sm:text-3xl font-bold text-[var(--m-dark)] whitespace-nowrap">
-              5 SETUPS
-            </div>
-            <div className="font-[family-name:var(--m-font-mono)] text-[8px] sm:text-[10px] text-[var(--m-caption)] uppercase mt-0.5 sm:mt-1 leading-tight">
-              Autorais
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

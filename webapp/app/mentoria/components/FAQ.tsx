@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
 import { SESSAO } from "../../salaeducacional/config";
 import { TURMA } from "../config";
+import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
 
 const WHATSAPP_URL =
   "https://wa.me/5562982612893?text=" +
@@ -58,72 +59,66 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section
-      className="w-full bg-[var(--m-subtle)] border-b border-[var(--m-border)] py-16 lg:py-24"
-      id="faq"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-            Perguntas Frequentes
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl lg:text-5xl text-[var(--m-dark)] font-bold tracking-tight">
-            Tire todas as suas dúvidas sobre a Mentoria TDS
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--m-body)] leading-relaxed">
+    <section id="faq" className={`${container} ${sectionPadding}`}>
+      <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.8fr_1fr]">
+        <div className="flex flex-col items-start gap-6 self-start lg:sticky lg:top-16">
+          <Eyebrow>Perguntas Frequentes</Eyebrow>
+          <h2 className={`${titleClass} lg:text-[2.875rem]`}>Tire todas as suas dúvidas sobre a Mentoria TDS</h2>
+          <p className={`${textClass} text-[var(--m-body)]`}>
             Respostas objetivas e transparentes para as principais perguntas de
             quem quer ingressar na mentoria, mas ainda possui alguma dúvida.
           </p>
+          <div className="flex w-full flex-col items-start gap-2 rounded-[24px] bg-[var(--m-subtle)] p-6">
+            <p className="text-base leading-relaxed text-[var(--m-body)]">
+              Ainda ficou com alguma dúvida sobre a mentoria? Fale com nosso time
+              de atendimento.
+            </p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center gap-2.5 text-base font-bold leading-snug underline decoration-[var(--m-lime)] decoration-[3px] underline-offset-[6px] hover:decoration-[var(--m-dark)]"
+            >
+              <MessageCircle aria-hidden="true" className="h-5 w-5 shrink-0" />
+              Conversar via WhatsApp com a Equipe de Atendimento
+            </a>
+          </div>
         </div>
 
-        {/* FAQ Accordion List */}
-        <div className="space-y-3">
+        <div className="border-t-2 border-[var(--m-dark)]">
           {faqs.map((item, i) => {
             const isOpen = openIndex === i;
             return (
-              <div
-                key={i}
-                className={`bg-white border rounded-lg transition-all ${isOpen ? "border-[var(--m-bull)]" : "border-[var(--m-border)]"}`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4"
-                  aria-expanded={isOpen}
-                >
-                  <span className="font-[family-name:var(--m-font-display)] text-base sm:text-lg font-bold text-[var(--m-dark)]">
+              <div key={item.q} className="border-b border-[var(--m-border)]">
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-lg font-bold leading-snug"
+                  >
                     {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`text-[var(--m-caption)] w-5 h-5 flex-shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-                <div className={`faq-content ${isOpen ? "is-open" : ""}`}>
-                  <div className="px-5 pb-5 text-[var(--m-body)] text-sm leading-relaxed border-t border-[var(--m-border)] pt-4">
-                    {item.a}
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        isOpen ? "bg-[var(--m-lime)]" : "bg-[var(--m-subtle)]"
+                      }`}
+                    >
+                      <Plus
+                        aria-hidden="true"
+                        className={`h-5 w-5 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                      />
+                    </span>
+                  </button>
+                </h3>
+                <div id={`faq-${i}`} className={`faq-content ${isOpen ? "is-open" : ""}`}>
+                  <div>
+                    <p className="text-pretty pb-7 pr-6 text-[17px] leading-[1.62] text-[var(--m-body)] sm:pr-14">{item.a}</p>
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Help Banner */}
-        <div className="mt-10 text-center p-6 bg-white border border-[var(--m-border)] rounded-lg">
-          <p className="text-base text-[var(--m-body)]">
-            Ainda ficou com alguma dúvida sobre a mentoria? Fale com nosso time de
-            atendimento.
-          </p>
-          <a
-            className="inline-flex items-center gap-2 mt-2 font-[family-name:var(--m-font-mono)] text-xs uppercase tracking-wider font-bold text-[var(--m-bull)] hover:underline"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="w-[18px] h-[18px]" />
-            <span>Conversar via WhatsApp com a Equipe de Atendimento</span>
-          </a>
         </div>
       </div>
     </section>

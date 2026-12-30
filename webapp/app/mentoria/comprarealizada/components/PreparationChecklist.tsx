@@ -1,3 +1,5 @@
+import { container, Eyebrow, sectionPadding, textClass, titleClass } from "../../components/ui";
+
 const steps = [
   {
     title: "1. Reserve os horários das aulas na sua agenda",
@@ -27,58 +29,40 @@ const steps = [
 
 export function PreparationChecklist() {
   return (
-    <section
-      className="w-full bg-[var(--m-surface)] border-b border-[var(--m-border)] py-14 lg:py-20"
-      id="checklist"
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--m-subtle)] border border-[var(--m-border)] rounded text-[var(--m-dark)] font-[family-name:var(--m-font-mono)] text-[11px] font-bold uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--m-bull)]" />
-            Preparação Inicial
-          </div>
-          <h2 className="font-[family-name:var(--m-font-display)] text-3xl sm:text-4xl text-[var(--m-dark)] font-bold tracking-tight">
+    <section id="checklist" className={`${container} ${sectionPadding}`}>
+      <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.85fr_1fr]">
+        <div className="flex flex-col gap-6 self-start lg:sticky lg:top-16">
+          <Eyebrow>Preparação Inicial</Eyebrow>
+          <h2 className={`${titleClass} lg:text-[2.875rem]`}>
             Organize sua rotina para aproveitar melhor a Mentoria Trader de Sucesso.
           </h2>
-          <p className="mt-3 text-base text-[var(--m-body)] leading-relaxed">
+          <p className={`${textClass} text-[var(--m-body)]`}>
             Antes das aulas começarem, prepare um espaço, uma rotina e alguns
             hábitos simples para estudar com mais atenção e aproveitar melhor
             cada encontro.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <ul className="border-t-2 border-[var(--m-dark)]">
           {steps.map((step, i) => (
-            <div
-              key={i}
-              className="p-5 bg-white border border-[var(--m-border)] rounded-lg flex items-start gap-4 hover:border-[var(--m-bull)] transition-all shadow-sm"
-            >
-              <div className="pt-0.5">
-                <input
-                  type="checkbox"
-                  id={`chk${i + 1}`}
-                  className="w-5 h-5 text-[var(--m-bull)] rounded border-[var(--m-border)] focus:ring-[var(--m-bull)]"
-                />
+            <li key={step.title} className="flex items-start gap-5 border-b border-[var(--m-border)] py-7">
+              <input
+                type="checkbox"
+                id={`chk${i + 1}`}
+                className="check-box mt-0.5 h-7 w-7 shrink-0 cursor-pointer"
+              />
+              <div className="flex flex-col items-start gap-3">
+                <label htmlFor={`chk${i + 1}`} className="cursor-pointer text-[21px] font-bold leading-[1.3] tracking-[-0.01em]">
+                  {step.title}
+                </label>
+                <p className={`${textClass} text-[var(--m-body)]`}>{step.description}</p>
+                <span className="rounded-full bg-[var(--m-subtle)] px-3.5 py-1 text-[15px] font-semibold text-[var(--m-bull)]">
+                  {step.tag}
+                </span>
               </div>
-              <div className="flex-grow">
-                <div className="flex items-center justify-between gap-3 mb-1">
-                  <label
-                    htmlFor={`chk${i + 1}`}
-                    className="font-[family-name:var(--m-font-display)] text-base font-bold text-[var(--m-dark)] cursor-pointer"
-                  >
-                    {step.title}
-                  </label>
-                  <span className="shrink-0 font-[family-name:var(--m-font-mono)] text-[11px] text-[var(--m-bull)] font-semibold bg-[var(--m-bull-bg)] px-2 py-0.5 rounded border border-[var(--m-bull-border)]">
-                    {step.tag}
-                  </span>
-                </div>
-                <p className="text-sm text-[var(--m-body)] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
