@@ -24,6 +24,13 @@
   --m-bear-bg: #FEF2F2;
   --m-bear-border: #FECACA;
 
+  /* Formulário da lista de espera (LeadCaptureForm) nas cores da página */
+  --green-pure: var(--m-lime);
+  --green-dark: var(--m-lime-hover);
+  --green-dim: rgba(162, 203, 16, 0.2);
+  --green-border: var(--m-lime);
+  --glow-green: 0 6px 20px rgba(162, 203, 16, 0.35);
+
   --m-font: var(--font-mentoria), "Segoe UI", Arial, sans-serif;
   --m-font-display: var(--m-font);
   --m-font-mono: var(--m-font);
@@ -31,6 +38,50 @@
   background-color: var(--m-surface);
   color: var(--m-dark);
   font-family: var(--m-font);
+}
+
+/* globals.css usa overflow-x: hidden no html e no body, o que desliga position: sticky.
+   clip também esconde a sobra lateral, sem criar uma área de rolagem. */
+html:has(.mentoria-page),
+body:has(.mentoria-page) {
+  overflow-x: clip;
+}
+html:has(.mentoria-page dialog[open]) {
+  overflow-y: hidden;
+}
+
+/* Coluna que fica parada, no meio da tela, enquanto a vizinha rola. */
+@media (min-width: 64rem) {
+  .mentoria-page .sticky-column {
+    position: sticky;
+    top: max(3rem, calc(50vh - var(--column-half, 11rem)));
+    align-self: start;
+  }
+}
+
+/* Traço curto entre os itens da faixa de informações, menos no primeiro de cada linha. */
+.mentoria-page .info-strip > div {
+  position: relative;
+}
+.mentoria-page .info-strip > div::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 50%;
+  width: 2px;
+  height: 1.5rem;
+  border-radius: 2px;
+  background: var(--m-lime);
+  transform: translateY(-50%);
+}
+@media (max-width: 47.99rem) {
+  .mentoria-page .info-strip > div:nth-child(2n + 1)::before { display: none; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .mentoria-page .info-strip > div:nth-child(3n + 1)::before { display: none; }
+}
+@media (min-width: 64rem) {
+  .mentoria-page .info-strip > div:first-child::before { display: none; }
 }
 
 /* globals.css tem .flex, .grid e .gap-* fora das camadas do Tailwind, que venceriam
@@ -64,6 +115,10 @@
   background-image: linear-gradient(transparent 60%, var(--m-lime-soft) 60%, var(--m-lime-soft) 93%, transparent 93%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+.mentoria-page form button[type="submit"] {
+  color: var(--m-dark);
 }
 
 .mentoria-page .check-box {

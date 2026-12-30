@@ -1,4 +1,4 @@
-import { container, Eyebrow, sectionPadding, textClass, titleClass } from "./ui";
+import { container, sectionPadding, textClass, titleClass } from "./ui";
 
 const problems = [
   {
@@ -30,14 +30,15 @@ const problems = [
 export function Diagnostic() {
   return (
     <section className={`${container} ${sectionPadding}`}>
-      <div className="grid gap-x-20 gap-y-12 lg:grid-cols-2">
-        <div className="flex flex-col gap-6 self-start lg:sticky lg:top-16">
-          <Eyebrow>O Obstáculo Real</Eyebrow>
+      <div className="grid gap-x-20 gap-y-10 lg:grid-cols-2">
+        <div className="sticky-column flex flex-col gap-5">
           <h2 className={titleClass}>
             Você não precisa de mais um setup.{" "}
-            <span className="marker">Precisa aprender a ler o mercado.</span>
+            <span className="lg:block">
+              <span className="marker">Precisa aprender a ler o mercado.</span>
+            </span>
           </h2>
-          <p className={`${textClass} text-[var(--m-body)] lg:text-lg lg:leading-[1.65]`}>
+          <p className={`${textClass} text-[var(--m-body)]`}>
             Muitos traders passam anos acumulando cursos, estratégias e
             indicadores, mas continuam inseguros quando precisam tomar uma
             decisão sozinhos diante do gráfico. O problema nem sempre está na
@@ -48,14 +49,14 @@ export function Diagnostic() {
 
         <ul className="divide-y divide-[var(--m-border)]">
           {problems.map((problem) => (
-            <li key={problem.num} className="flex gap-5 py-8 first:pt-0 last:pb-0">
-              <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-[var(--m-dark)] text-lg font-bold text-[var(--m-lime)]">
+            <li key={problem.num} className="flex gap-5 py-9 first:pt-0 last:pb-0 lg:py-12">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--m-dark)] text-base font-bold text-[var(--m-lime)]">
                 {problem.num}
               </span>
-              <div className="flex flex-col items-start gap-3">
-                <h3 className="text-balance text-[23px] font-bold leading-[1.25] tracking-[-0.015em]">{problem.title}</h3>
+              <div className="flex flex-col items-start gap-2.5">
+                <h3 className="text-balance text-xl font-bold leading-[1.28] tracking-[-0.012em]">{problem.title}</h3>
                 <p className={`${textClass} text-[var(--m-body)]`}>{problem.body}</p>
-                <span className="rounded-full bg-[var(--m-subtle)] px-3.5 py-1 text-[15px] font-semibold text-[var(--m-bull)]">
+                <span className="rounded-full bg-[var(--m-subtle)] px-3 py-1 text-sm font-semibold text-[var(--m-bull)]">
                   {problem.tag}
                 </span>
               </div>
@@ -64,7 +65,7 @@ export function Diagnostic() {
         </ul>
       </div>
 
-      <p className="mt-14 text-pretty border-t-2 border-[var(--m-dark)] pt-9 text-[clamp(1.375rem,2.4vw,2rem)] font-semibold leading-[1.36] tracking-[-0.015em] lg:mt-20">
+      <p className="mt-12 text-pretty border-t-2 border-[var(--m-dark)] pt-7 text-[clamp(1.1875rem,1.9vw,1.5rem)] font-semibold leading-[1.42] tracking-[-0.012em] lg:mt-16">
         A Mentoria Trader de Sucesso foi criada para transformar o conhecimento
         do mercado em um processo de leitura, análise, execução e evolução
         pessoal do trader.

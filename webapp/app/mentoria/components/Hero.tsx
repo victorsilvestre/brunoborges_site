@@ -16,36 +16,36 @@ export function Hero() {
   return (
     <>
       <section className={container}>
-        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-6">
+        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
           <Image
             src="/images/logo/logo-reduzida-horizontal-verde-fundo-claro.svg"
             alt="Trader Bruno Borges"
             width={217}
             height={82}
-            className="h-12 w-auto"
+            className="h-11 w-auto"
           />
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-[var(--m-body)]">
-            <span className="rounded-full bg-[var(--m-lime)] px-4 py-1.5 font-semibold text-[var(--m-dark)]">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--m-body)]">
+            <span className="rounded-full bg-[var(--m-lime)] px-3.5 py-1 font-semibold text-[var(--m-dark)]">
               Inscrições Abertas
             </span>
             Mentoria Trader de Sucesso
           </p>
         </header>
 
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1.08fr_1fr]">
-          <div className="flex flex-col items-start justify-center gap-7 pt-6 lg:py-14">
-            <h1 className="text-balance text-[clamp(2.5rem,4.9vw,4.125rem)] font-bold leading-[1.04] tracking-[-0.035em]">
-              Pare de tentar adivinhar o lado do mercado.{" "}
-              <span className="marker">Aprenda a ler o que o gráfico está mostrando.</span>
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.12fr_1fr]">
+          <div className="flex flex-col items-start justify-center gap-6 pt-5 lg:py-12">
+            <h1 className="text-balance text-[clamp(2.25rem,4.4vw,3.625rem)] font-bold leading-[1.07] tracking-[-0.033em]">
+              Aprenda a ler o que o gráfico está fazendo e{" "}
+              <span className="marker">evolua como trader</span>
             </h1>
-            <p className={`${textClass} text-[var(--m-body)] lg:text-[19px]`}>
+            <p className={`${textClass} text-[var(--m-body)] lg:text-lg lg:leading-[1.62]`}>
               Uma mentoria ao vivo de Price Action para quem quer construir uma
               leitura própria do mercado, entender o comportamento do preço e
               desenvolver um operacional com um método que já formou mais de
               1.400 Traders De Sucesso.
             </p>
-            <div className="flex w-full flex-col gap-4 border-t border-[var(--m-border)] pt-6">
-              <p className="flex items-center gap-2.5 text-[17px] font-semibold">
+            <div className="flex w-full flex-col gap-3 border-t border-[var(--m-border)] pt-5">
+              <p className="flex items-center gap-2.5 text-base font-semibold">
                 <BadgeCheck aria-hidden="true" className="h-6 w-6 shrink-0 fill-[var(--m-lime)]" />
                 Método 100% Validado
               </p>
@@ -66,27 +66,24 @@ export function Hero() {
               width={832}
               height={1400}
               preload
-              sizes="(min-width: 1024px) 420px, 320px"
-              className="relative h-[460px] w-auto sm:h-[560px] lg:h-[660px]"
+              sizes="(min-width: 1024px) 360px, 280px"
+              className="relative h-[400px] w-auto sm:h-[480px] lg:h-[570px]"
             />
           </div>
         </div>
       </section>
 
       <section className="bg-[var(--m-dark)] text-white">
-        <div className={`${container} py-9`}>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-3 lg:grid-cols-6">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-[15px] text-[var(--m-on-dark)]">{stat.label}</dt>
-                <dd className="mt-1 text-lg font-bold leading-snug text-[var(--m-lime)]">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-7 border-t border-[var(--m-line-dark)] pt-5 text-[15px] text-[var(--m-on-dark)]">
-            Método Validado <span aria-hidden="true" className="px-1.5">{"//"}</span> Índice &amp; Dólar &amp; Nasdaq &amp; Ouro
-          </p>
-        </div>
+        <dl
+          className={`${container} info-strip grid grid-cols-2 gap-x-10 gap-y-6 py-7 md:grid-cols-3 lg:flex lg:justify-between`}
+        >
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="text-sm text-[var(--m-on-dark)]">{stat.label}</dt>
+              <dd className="mt-0.5 text-base font-bold leading-snug">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

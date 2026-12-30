@@ -7,10 +7,10 @@ import { LeadCaptureForm } from "../../components/LeadCaptureForm";
 
 export function ClosedRegistrations() {
     return (
-        <div className="min-h-screen h-screen flex flex-col items-center justify-center relative overflow-hidden bg-[var(--m-surface)] grid-lines py-4 sm:py-6">
+        <div className="min-h-dvh flex flex-col items-center justify-between gap-4 sm:gap-6 bg-[var(--m-surface)] grid-lines py-4 sm:py-6">
             {/* Logo */}
             <div
-                className="relative sm:absolute sm:top-6 sm:left-1/2 sm:-translate-x-1/2 mb-2 sm:mb-0 shrink-0"
+                className="shrink-0"
                 style={{ animation: "enter-fade 0.6s ease both" }}
             >
                 <Link href="/">
@@ -27,7 +27,7 @@ export function ClosedRegistrations() {
 
             {/* Main content */}
             <div
-                className="relative z-10 flex flex-col items-center text-center px-4 sm:px-6 max-w-2xl min-h-0 overflow-y-auto sm:overflow-visible"
+                className="flex flex-col items-center text-center px-4 sm:px-6 max-w-2xl"
                 style={{ animation: "enter-fade-up 0.7s ease both" }}
             >
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-2 bg-[var(--m-bear-bg)] border border-[var(--m-bear-border)] rounded-full text-[var(--m-bear)] font-[family-name:var(--m-font-mono)] text-[10px] sm:text-xs font-bold uppercase mb-3 sm:mb-8 shadow-sm shrink-0">
@@ -62,7 +62,7 @@ export function ClosedRegistrations() {
                 </Link>
             </div>
 
-            <p className="hidden sm:block sm:absolute sm:bottom-8 font-[family-name:var(--m-font-mono)] text-[11px] uppercase tracking-[0.15em] text-[var(--m-caption)]">
+            <p className="hidden sm:block font-[family-name:var(--m-font-mono)] text-[11px] uppercase tracking-[0.15em] text-[var(--m-caption)]">
                 Bruno Borges · Trader &amp; Mentor
             </p>
         </div>

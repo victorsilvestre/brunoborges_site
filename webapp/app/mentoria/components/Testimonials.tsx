@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Star, X } from "lucide-react";
 import { container, SectionHeader, sectionPadding } from "./ui";
 
 const videos = [
@@ -80,59 +80,111 @@ const results = [
   { src: "/images/mentoria/result-6.jpg", position: "50% 95%" },
 ];
 
-// No celular cada fileira rola para o lado; a partir de md vira grade.
-const rowClass =
-  "snap-row -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-px-5 sm:-mx-8 sm:px-8 sm:scroll-px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3";
-const itemClass = "w-[82%] shrink-0 snap-start sm:w-[46%] md:w-auto";
+type Video = (typeof videos)[number];
+type Item =
+  | { kind: "video"; data: Video }
+  | { kind: "written"; data: (typeof written)[number] }
+  | { kind: "result"; data: (typeof results)[number] };
 
-function VideoCard({ id, photo, name, group, duration, quote }: (typeof videos)[number]) {
-  const [playing, setPlaying] = useState(false);
+const video = (data: Video): Item => ({ kind: "video", data });
+const text = (data: (typeof written)[number]): Item => ({ kind: "written", data });
+const print = (data: (typeof results)[number]): Item => ({ kind: "result", data });
 
+/** Cada página tem três vídeos e uma linha com prints e textos. */
+const pages: Item[][] = [
+  [...videos.slice(0, 3).map(video), print(results[0]), text(written[0]), text(written[1])],
+  [...videos.slice(3, 6).map(video), print(results[1]), text(written[2]), print(results[2])],
+];
+
+const cardClass = "w-[84%] shrink-0 snap-start rounded-[20px] p-5 sm:w-[24rem] lg:w-auto";
+
+function VideoCard({ data, onPlay }: { data: Video; onPlay: (video: Video) => void }) {
   return (
-    <figure className={`${itemClass} flex flex-col overflow-hidden rounded-[24px] bg-white`}>
-      {playing ? (
-        <div className="flex h-[280px] items-center bg-black">
-          <iframe
-            src={`https://www.youtube.com/embed/${id}?autoplay=1`}
-            title={`Depoimento em vídeo: ${name}`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="aspect-video w-full"
-          />
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          aria-label={`Assistir ao depoimento: ${name}, ${duration}`}
-          className="group relative block h-[280px] w-full cursor-pointer"
-        >
+    <>
+      <button
+        type="button"
+        onClick={() => onPlay(data)}
+        aria-label={`Assistir ao depoimento: ${data.name}, ${data.duration}`}
+        className="group flex w-full cursor-pointer items-center gap-4 text-left"
+      >
+        <span className="relative block h-[92px] w-[84px] shrink-0 overflow-hidden rounded-[14px]">
           <Image
-            src={`/images/mentoria/depoimentos/${photo}.webp`}
+            src={`/images/mentoria/depoimentos/${data.photo}.webp`}
             alt=""
             fill
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 82vw"
-            className="object-cover object-[50%_40%]"
+            sizes="100px"
+            className="object-cover"
           />
-          <span className="absolute -bottom-6 right-5 flex h-12 items-center gap-2 rounded-full bg-[var(--m-lime)] px-5 text-base font-bold transition-colors group-hover:bg-[var(--m-lime-hover)]">
-            <Play aria-hidden="true" className="h-4 w-4 fill-current" />
-            {duration}
+        </span>
+        <span className="flex flex-col items-start gap-2">
+          <span>
+            <span className="block text-lg font-bold leading-tight tracking-[-0.01em]">{data.name}</span>
+            <span className="text-sm text-[var(--m-caption)]">{data.group}</span>
           </span>
-        </button>
-      )}
-      <div className="flex flex-1 flex-col gap-3.5 p-6 pt-8">
-        <figcaption>
-          <span className="block text-xl font-bold tracking-[-0.01em]">{name}</span>
-          <span className="text-[15px] text-[var(--m-caption)]">{group}</span>
-        </figcaption>
-        <blockquote className="text-pretty text-base leading-[1.58] text-[var(--m-body)]">&quot;{quote}&quot;</blockquote>
-        <p className="mt-auto text-[15px] font-bold text-[var(--m-bull)]">Depoimento Verificado</p>
+          <span className="flex items-center gap-2 rounded-full bg-[var(--m-lime)] px-3.5 py-1 text-sm font-bold transition-colors group-hover:bg-[var(--m-lime-hover)]">
+            <Play aria-hidden="true" className="h-3 w-3 fill-current" />
+            {data.duration}
+          </span>
+        </span>
+      </button>
+      <blockquote className="mt-4 text-pretty text-[15px] leading-[1.55] text-[var(--m-body)]">
+        &quot;{data.quote}&quot;
+      </blockquote>
+      <p className="mt-auto pt-3 text-sm font-semibold text-[var(--m-bull)]">Depoimento Verificado</p>
+    </>
+  );
+}
+
+function WrittenCard({ author, role, text }: (typeof written)[number]) {
+  return (
+    <>
+      <div className="flex gap-0.5" role="img" aria-label="5 de 5 estrelas">
+        {Array.from({ length: 5 }, (_, i) => (
+          <Star key={i} aria-hidden="true" className="h-4 w-4 fill-[var(--m-lime)] text-[var(--m-lime)]" />
+        ))}
       </div>
-    </figure>
+      <blockquote className="mt-3 text-pretty text-[15px] leading-[1.55]">&quot;{text}&quot;</blockquote>
+      <p className="mt-auto pt-3 text-sm text-[var(--m-on-dark)]">
+        <strong className="font-bold text-white">{author}</strong> • {role}
+      </p>
+    </>
+  );
+}
+
+function ResultCard({ src, position }: (typeof results)[number]) {
+  return (
+    <>
+      <div className="relative min-h-36 flex-1 overflow-hidden rounded-[12px]">
+        <Image
+          src={src}
+          alt="Print de resultado de aluno TDS"
+          fill
+          sizes="(min-width: 1024px) 340px, 84vw"
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
+      </div>
+      <p className="mt-3 flex justify-between gap-3 text-sm text-[var(--m-caption)]">
+        Print de Resultado
+        <span className="font-semibold text-[var(--m-bull)]">Aluno TDS</span>
+      </p>
+    </>
   );
 }
 
 export function Testimonials() {
+  const [page, setPage] = useState(0);
+  const [playing, setPlaying] = useState<Video | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  function play(item: Video) {
+    setPlaying(item);
+    dialogRef.current?.showModal();
+  }
+
+  const arrowClass =
+    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white transition-colors hover:bg-[var(--m-lime)]";
+
   return (
     <section className="bg-[var(--m-subtle)]">
       <div className={`${container} ${sectionPadding}`}>
@@ -142,53 +194,86 @@ export function Testimonials() {
           suas operações.
         </SectionHeader>
 
-        <h3 className="mb-5 text-xl font-bold">Alunos TDS</h3>
-        <div className="flex flex-col gap-4">
-          <div className={rowClass}>
-            {videos.map((video) => (
-              <VideoCard key={video.id} {...video} />
-            ))}
-          </div>
-
-          <div className={rowClass}>
-            {written.map(({ author, role, text }) => (
-              <figure key={author} className={`${itemClass} flex flex-col gap-4 rounded-[24px] bg-[var(--m-dark)] p-7 text-white`}>
-                <div className="flex gap-1" role="img" aria-label="5 de 5 estrelas">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} aria-hidden="true" className="h-[18px] w-[18px] fill-[var(--m-lime)] text-[var(--m-lime)]" />
-                  ))}
-                </div>
-                <blockquote className="text-pretty text-[17px] leading-[1.55]">&quot;{text}&quot;</blockquote>
-                <figcaption className="mt-auto pt-1 text-[15px] text-[var(--m-on-dark)]">
-                  <span className="block text-lg font-bold text-white">{author}</span>
-                  {role}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div className={rowClass}>
-            {results.map(({ src, position }) => (
-              <figure key={src} className={`${itemClass} rounded-[24px] bg-white p-3`}>
-                <div className="relative h-44 overflow-hidden rounded-[16px]">
-                  <Image
-                    src={src}
-                    alt="Print de resultado de aluno TDS"
-                    fill
-                    sizes="(min-width: 1024px) 380px, 82vw"
-                    className="object-cover"
-                    style={{ objectPosition: position }}
-                  />
-                </div>
-                <figcaption className="flex justify-between gap-3 px-3 pb-1.5 pt-4 text-[15px] text-[var(--m-caption)]">
-                  Print de Resultado
-                  <span className="font-bold text-[var(--m-bull)]">Aluno TDS</span>
-                </figcaption>
-              </figure>
-            ))}
+        <div className="mb-4 flex min-h-11 items-center justify-between">
+          <h3 className="text-lg font-bold">Alunos TDS</h3>
+          <div className="hidden items-center gap-4 lg:flex">
+            <span className="text-sm font-semibold tabular-nums text-[var(--m-caption)]" aria-live="polite">
+              {page + 1}/{pages.length}
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                aria-label="Página anterior"
+                className={arrowClass}
+                onClick={() => setPage((page - 1 + pages.length) % pages.length)}
+              >
+                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Próxima página"
+                className={arrowClass}
+                onClick={() => setPage((page + 1) % pages.length)}
+              >
+                <ChevronRight aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         </div>
+
+        {/* Até lg é uma fileira só, que passa para o lado. No computador, uma página por vez. */}
+        <div className="snap-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:auto-rows-auto lg:grid-cols-3 lg:overflow-visible lg:px-0">
+          {pages.map((items, pageIndex) =>
+            items.map((item, i) => (
+              <article
+                key={`${pageIndex}-${i}`}
+                className={`${cardClass} flex flex-col ${item.kind === "written" ? "bg-[var(--m-dark)] text-white" : "bg-white"} ${
+                  pageIndex === page ? "" : "lg:hidden"
+                } ${item.kind === "video" ? "lg:min-h-[19.25rem]" : "lg:min-h-[14rem]"}`}
+              >
+                {item.kind === "video" && <VideoCard data={item.data} onPlay={play} />}
+                {item.kind === "written" && <WrittenCard {...item.data} />}
+                {item.kind === "result" && <ResultCard {...item.data} />}
+              </article>
+            )),
+          )}
+        </div>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={playing ? `Depoimento em vídeo: ${playing.name}` : undefined}
+        onClose={() => setPlaying(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="on-dark m-auto w-[min(56rem,94vw)] bg-transparent p-0 text-white backdrop:bg-[rgba(15,22,18,0.86)]"
+      >
+        {playing && (
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <p className="text-base font-bold">
+                {playing.name} <span className="font-normal text-[var(--m-on-dark)]">{playing.group}</span>
+              </p>
+              <button
+                type="button"
+                aria-label="Fechar vídeo"
+                onClick={() => dialogRef.current?.close()}
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[var(--m-dark)] hover:bg-[var(--m-lime)]"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+            <iframe
+              src={`https://www.youtube.com/embed/${playing.id}?autoplay=1`}
+              title={`Depoimento em vídeo: ${playing.name}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="aspect-video w-full rounded-[16px] bg-black"
+            />
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

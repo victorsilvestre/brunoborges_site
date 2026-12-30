@@ -61,14 +61,14 @@ export function FAQ() {
   return (
     <section id="faq" className={`${container} ${sectionPadding}`}>
       <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[0.8fr_1fr]">
-        <div className="flex flex-col items-start gap-6 self-start lg:sticky lg:top-16">
+        <div className="sticky-column flex flex-col items-start gap-5">
           <Eyebrow>Perguntas Frequentes</Eyebrow>
-          <h2 className={`${titleClass} lg:text-[2.875rem]`}>Tire todas as suas dúvidas sobre a Mentoria TDS</h2>
+          <h2 className={titleClass}>Tire todas as suas dúvidas sobre a Mentoria TDS</h2>
           <p className={`${textClass} text-[var(--m-body)]`}>
             Respostas objetivas e transparentes para as principais perguntas de
             quem quer ingressar na mentoria, mas ainda possui alguma dúvida.
           </p>
-          <div className="flex w-full flex-col items-start gap-2 rounded-[24px] bg-[var(--m-subtle)] p-6">
+          <div className="flex w-full flex-col items-start gap-1.5 rounded-[20px] bg-[var(--m-subtle)] p-5">
             <p className="text-base leading-relaxed text-[var(--m-body)]">
               Ainda ficou com alguma dúvida sobre a mentoria? Fale com nosso time
               de atendimento.
@@ -96,24 +96,24 @@ export function FAQ() {
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-${i}`}
-                    className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-lg font-bold leading-snug"
+                    className="flex w-full cursor-pointer items-center justify-between gap-5 py-4 text-left text-base font-bold leading-snug lg:text-[17px]"
                   >
                     {item.q}
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isOpen ? "bg-[var(--m-lime)]" : "bg-[var(--m-subtle)]"
                       }`}
                     >
                       <Plus
                         aria-hidden="true"
-                        className={`h-5 w-5 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                        className={`h-[18px] w-[18px] transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
                       />
                     </span>
                   </button>
                 </h3>
                 <div id={`faq-${i}`} className={`faq-content ${isOpen ? "is-open" : ""}`}>
                   <div>
-                    <p className="text-pretty pb-7 pr-6 text-[17px] leading-[1.62] text-[var(--m-body)] sm:pr-14">{item.a}</p>
+                    <p className="text-pretty pb-6 pr-6 text-base leading-[1.62] text-[var(--m-body)] sm:pr-14">{item.a}</p>
                   </div>
                 </div>
               </div>

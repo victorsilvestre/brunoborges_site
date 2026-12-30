@@ -1,4 +1,5 @@
-import { container, SectionHeader, sectionPadding, textClass } from "./ui";
+import { Play } from "lucide-react";
+import { container, SectionHeader, sectionPadding, subtitleClass, textClass } from "./ui";
 
 const modules = [
   {
@@ -46,13 +47,10 @@ const setups = [
   "Operando Modo High End",
 ];
 
-const subtitleClass =
-  "text-balance text-[clamp(1.625rem,2.7vw,2.375rem)] font-bold leading-[1.12] tracking-[-0.025em]";
-
 export function CurriculumContent() {
   return (
     <section id="conteudo" className={`${container} ${sectionPadding}`}>
-      <SectionHeader eyebrow="Conteúdo Programado" title="Da leitura do gráfico à construção do seu operacional.">
+      <SectionHeader title="Da leitura do gráfico à construção do seu operacional.">
         Ao longo da Mentoria, você passa por mais de 24 aulas extensas que
         mostram como estudar, interpretar e aplicar o Método Trader De Sucesso na
         prática. Primeiro, você aprende e domina os fundamentos. Depois, aprende
@@ -60,65 +58,65 @@ export function CurriculumContent() {
         desenvolver um operacional cada vez melhor.
       </SectionHeader>
 
-      <div className="border-t-2 border-[var(--m-dark)] pt-9">
-        <div className="flex max-w-[42rem] flex-col gap-3">
+      <div className="border-t-2 border-[var(--m-dark)] pt-8">
+        <div className="flex max-w-[40rem] flex-col gap-2.5">
           <h3 className={subtitleClass}>Primeiro, você aprende a ler o mercado.</h3>
           <p className={`${textClass} text-[var(--m-body)]`}>
             Aqui você constrói os fundamentos que dão sentido ao gráfico e
             sustentam todo o Método Trader De Sucesso.
           </p>
         </div>
-        <div className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {modules.map((module) => (
-            <div key={module.title} className="flex flex-col gap-2.5">
-              <span aria-hidden="true" className="mb-2 h-1.5 w-12 rounded-full bg-[var(--m-lime)]" />
-              <h4 className="text-[21px] font-bold leading-tight tracking-[-0.01em]">{module.title}</h4>
-              <p className="text-pretty text-base leading-[1.62] text-[var(--m-body)]">{module.body}</p>
+            <div key={module.title} className="flex flex-col gap-2">
+              <span aria-hidden="true" className="mb-1.5 h-1 w-10 rounded-full bg-[var(--m-lime)]" />
+              <h4 className="text-lg font-bold leading-tight tracking-[-0.01em]">{module.title}</h4>
+              <p className="text-pretty text-base leading-[1.6] text-[var(--m-body)]">{module.body}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col gap-4">
-        <div className="rounded-[28px] bg-[var(--m-dark)] p-7 text-white sm:p-10 lg:p-14">
-          <div className="flex max-w-[44rem] flex-col gap-3">
-            <h3 className={subtitleClass}>Depois, aprende a transformar leitura em decisão.</h3>
-            <p className={`${textClass} text-[var(--m-on-dark)]`}>
-              Com essa base construída, você conecta as peças do operacional e
-              entende como aplicá-las em diferentes contextos e movimentos do
-              mercado.
-            </p>
-          </div>
-          <ul className="mt-9 flex flex-wrap gap-2.5">
-            {setups.map((setup) => (
-              <li
-                key={setup}
-                className="rounded-full border border-[var(--m-line-dark)] px-4 py-2 text-[15px] font-medium sm:px-5 sm:py-2.5 sm:text-base"
-              >
-                {setup}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="grid items-center gap-x-16 gap-y-6 rounded-[28px] bg-[var(--m-lime)] p-7 sm:p-10 lg:grid-cols-2 lg:p-14">
-          <div className="flex flex-col gap-5">
-            <p className="w-fit rounded-full bg-[var(--m-dark)] px-4 py-1.5 text-[15px] font-semibold text-white">
-              Princípio Fundamental
-            </p>
-            <h3 className="text-balance text-[clamp(1.75rem,3.1vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-              Não é sobre decorar estratégias. É sobre entender o que o mercado
-              está mostrando.
-            </h3>
-          </div>
-          <p className={textClass}>
-            Ao dominar a base operacional, você deixa de depender de padrões
-            soltos e passa a entender quando, onde e por que cada abordagem faz
-            sentido. A partir daí, você utiliza as peças do método para escolher
-            as entradas que melhor se encaixam no seu estilo operacional, tomando
-            decisões mais assertivas.
+      {/* As peças do operacional aparecem como uma lista de aulas. */}
+      <div className="mt-14 grid gap-x-20 gap-y-7 border-t-2 border-[var(--m-dark)] pt-8 lg:grid-cols-[0.72fr_1fr]">
+        <div className="sticky-column flex flex-col gap-2.5 [--column-half:6rem]">
+          <h3 className={subtitleClass}>Depois, aprende a transformar leitura em decisão.</h3>
+          <p className={`${textClass} text-[var(--m-body)]`}>
+            Com essa base construída, você conecta as peças do operacional e
+            entende como aplicá-las em diferentes contextos e movimentos do
+            mercado.
           </p>
         </div>
+        <ul className="grid grid-cols-2 gap-x-5 sm:gap-x-10">
+          {setups.map((setup) => (
+            <li
+              key={setup}
+              className="flex items-center gap-2.5 border-b border-[var(--m-border)] py-3 text-[15px] font-semibold leading-snug sm:gap-3.5 sm:text-base"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m-lime)] sm:h-7 sm:w-7"
+              >
+                <Play className="ml-px h-3 w-3 fill-current" />
+              </span>
+              {setup}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-14 grid items-center gap-x-16 gap-y-4 rounded-[28px] bg-[var(--m-lime)] p-7 sm:p-10 lg:grid-cols-2">
+        <h3 className="text-balance text-[clamp(1.5rem,2.5vw,2.125rem)] font-bold leading-[1.14] tracking-[-0.025em]">
+          Não é sobre decorar estratégias. É sobre entender o que o mercado está
+          mostrando.
+        </h3>
+        <p className="text-pretty text-base leading-[1.62]">
+          Ao dominar a base operacional, você deixa de depender de padrões soltos
+          e passa a entender quando, onde e por que cada abordagem faz sentido. A
+          partir daí, você utiliza as peças do método para escolher as entradas
+          que melhor se encaixam no seu estilo operacional, tomando decisões mais
+          assertivas.
+        </p>
       </div>
     </section>
   );
