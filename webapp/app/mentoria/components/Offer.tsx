@@ -13,11 +13,11 @@ const included = [
   },
   {
     bold: "30 dias de Sala Educacional",
-    rest: " ao vivo de manhã (Bônus Exclusivo)",
+    rest: " no 2º mês (Bônus Exclusivo)",
   },
   {
-    bold: "",
-    rest: "Aulas práticas com alunos operando aos sábados",
+    bold: "Aula prática todo sábado",
+    rest: " com Bruno ou alunos operando (Bônus Exclusivo)",
   },
   { bold: "Grupo exclusivo", rest: " da turma para troca de estudos diários" },
   { bold: "Suporte de dúvidas diretamente com Bruno Borges", rest: "" },
