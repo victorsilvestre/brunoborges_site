@@ -14,7 +14,7 @@ const pillars = [
     num: "02.",
     icon: Radio,
     title: "Sala Educacional",
-    body: `Durante 30 dias, acompanhe Bruno das ${SESSAO.inicio} às ${SESSAO.fim} analisando o mercado ao vivo e mostrando, em cenários reais de abertura e volatilidade, os conceitos estudados na Mentoria — reforçando a prática da leitura em tempo real.`,
+    body: `No segundo mês da mentoria, acompanhe Bruno por 30 dias, das ${SESSAO.inicio} às ${SESSAO.fim}, analisando o mercado ao vivo e mostrando, em cenários reais de abertura e volatilidade, os conceitos estudados na Mentoria — reforçando a prática da leitura em tempo real.`,
     footer: `Segunda a Sexta, ${SESSAO.inicio} às ${SESSAO.fim}`,
     badge: "Bônus Exclusivo",
   },
